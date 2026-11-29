@@ -3,6 +3,7 @@ package interactions
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"strings"
 	"time"
@@ -268,7 +269,7 @@ func appendAntigravityPartToInteractionsStream(out [][]byte, st *antigravityToIn
 		delta, _ = sjson.SetBytes(delta, "index", st.ActiveStepIndex)
 		arguments := `{}`
 		if args := fc.Get("args"); args.Exists() {
-			arguments = args.Raw
+			arguments = string(sanitizeAntigravityToolArguments([]byte(args.Raw)))
 		}
 		delta, _ = sjson.SetBytes(delta, "delta.arguments", arguments)
 		out = append(out, translatorcommon.SSEEventData("step.delta", delta))
@@ -309,7 +310,8 @@ func antigravityPartToInteractionsStep(part gjson.Result) []byte {
 			step, _ = sjson.SetBytes(step, "call_id", callID.String())
 		}
 		if args := fc.Get("args"); args.Exists() {
-			step, _ = sjson.SetRawBytes(step, "arguments", []byte(args.Raw))
+			sanitized := sanitizeAntigravityToolArguments([]byte(args.Raw))
+			step, _ = sjson.SetRawBytes(step, "arguments", sanitized)
 		}
 		return step
 	}
@@ -371,6 +373,79 @@ func antigravityInlineDataToInteractionsStep(inline gjson.Result) []byte {
 	step := []byte(`{"type":"model_output","content":[]}`)
 	step, _ = sjson.SetRawBytes(step, "content.-1", item)
 	return step
+}
+
+// sanitizeAntigravityToolArguments strips JSON Schema metadata fields from tool call arguments.
+// Antigravity models sometimes return tool definitions (with description, type, properties, etc.)
+// instead of just argument values, causing validation errors like:
+// "must NOT have additional property 'description'"
+//
+// This function extracts only the actual argument values by removing known schema fields.
+func sanitizeAntigravityToolArguments(argsJSON []byte) []byte {
+	if len(argsJSON) == 0 {
+		return argsJSON
+	}
+
+	parsed := gjson.ParseBytes(argsJSON)
+	if !parsed.IsObject() {
+		return argsJSON
+	}
+
+	// Schema fields that should never appear in tool call arguments
+	schemaFields := map[string]bool{
+		"type":                 true,
+		"description":          true,
+		"properties":           true,
+		"required":             true,
+		"items":                true,
+		"additionalProperties": true,
+		"enum":                 true,
+		"format":               true,
+		"pattern":              true,
+		"minLength":            true,
+		"maxLength":            true,
+		"minimum":              true,
+		"maximum":              true,
+		"default":              true,
+		"$schema":              true,
+		"$ref":                 true,
+		"definitions":          true,
+	}
+
+	// Check if any schema field exists
+	hasSchemaFields := false
+	parsed.ForEach(func(key, value gjson.Result) bool {
+		if schemaFields[key.String()] {
+			hasSchemaFields = true
+			return false
+		}
+		return true
+	})
+
+	if !hasSchemaFields {
+		// No schema fields found, return as-is
+		return argsJSON
+	}
+
+	// Rebuild object without schema fields
+	var result map[string]json.RawMessage
+	if err := json.Unmarshal(argsJSON, &result); err != nil {
+		return argsJSON
+	}
+
+	cleaned := make(map[string]json.RawMessage)
+	for key, value := range result {
+		if !schemaFields[key] {
+			cleaned[key] = value
+		}
+	}
+
+	sanitized, err := json.Marshal(cleaned)
+	if err != nil {
+		return argsJSON
+	}
+
+	return sanitized
 }
 
 func hasAntigravityStreamUsage(root gjson.Result) bool {
