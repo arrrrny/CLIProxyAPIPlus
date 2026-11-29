@@ -69,3 +69,7 @@ _bmad-output/*
 
 # Spec-kit per-feature runtime state (not product code)
 .specify/feature.json
+
+# Python bytecode (spec-kit extension scripts)
+__pycache__/
+*.pyc
