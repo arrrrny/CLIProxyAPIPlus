@@ -3,6 +3,7 @@ package interactions
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"strings"
 	"time"
@@ -268,7 +269,7 @@ func appendAntigravityPartToInteractionsStream(out [][]byte, st *antigravityToIn
 		delta, _ = sjson.SetBytes(delta, "index", st.ActiveStepIndex)
 		arguments := `{}`
 		if args := fc.Get("args"); args.Exists() {
-			arguments = args.Raw
+			arguments = string(sanitizeAntigravityToolArguments([]byte(args.Raw)))
 		}
 		delta, _ = sjson.SetBytes(delta, "delta.arguments", arguments)
 		out = append(out, translatorcommon.SSEEventData("step.delta", delta))
@@ -309,7 +310,8 @@ func antigravityPartToInteractionsStep(part gjson.Result) []byte {
 			step, _ = sjson.SetBytes(step, "call_id", callID.String())
 		}
 		if args := fc.Get("args"); args.Exists() {
-			step, _ = sjson.SetRawBytes(step, "arguments", []byte(args.Raw))
+			sanitized := sanitizeAntigravityToolArguments([]byte(args.Raw))
+			step, _ = sjson.SetRawBytes(step, "arguments", sanitized)
 		}
 		return step
 	}
@@ -371,6 +373,96 @@ func antigravityInlineDataToInteractionsStep(inline gjson.Result) []byte {
 	step := []byte(`{"type":"model_output","content":[]}`)
 	step, _ = sjson.SetRawBytes(step, "content.-1", item)
 	return step
+}
+
+// antigravitySchemaFields are JSON Schema metadata keywords that may appear when a
+// model leaks a tool definition into the arguments field instead of argument values.
+var antigravitySchemaFields = map[string]bool{
+	"type":                 true,
+	"description":          true,
+	"properties":           true,
+	"required":             true,
+	"items":                true,
+	"additionalProperties": true,
+	"enum":                 true,
+	"format":               true,
+	"pattern":              true,
+	"minLength":            true,
+	"maxLength":            true,
+	"minimum":              true,
+	"maximum":              true,
+	"default":              true,
+	"$schema":              true,
+	"$ref":                 true,
+	"definitions":          true,
+}
+
+// sanitizeAntigravityToolArguments strips JSON Schema metadata fields from tool call arguments.
+// Antigravity models sometimes return tool definitions (with description, type, properties, etc.)
+// instead of just argument values, causing validation errors like:
+// "must NOT have additional property 'description'"
+//
+// Stripping is gated on a positive schema-leak signal so that a legitimate argument
+// whose name happens to be a schema keyword (e.g. {"pattern": "..."} for a regex tool)
+// is preserved rather than silently dropped.
+func sanitizeAntigravityToolArguments(argsJSON []byte) []byte {
+	if len(argsJSON) == 0 {
+		return argsJSON
+	}
+
+	// Unmarshal once; a non-object (array, scalar, null) fails to decode into a map
+	// and is returned untouched.
+	var result map[string]json.RawMessage
+	if err := json.Unmarshal(argsJSON, &result); err != nil {
+		return argsJSON
+	}
+
+	if !isAntigravitySchemaLeak(result) {
+		return argsJSON
+	}
+
+	cleaned := make(map[string]json.RawMessage, len(result))
+	for key, value := range result {
+		if !antigravitySchemaFields[key] {
+			cleaned[key] = value
+		}
+	}
+
+	sanitized, err := json.Marshal(cleaned)
+	if err != nil {
+		return argsJSON
+	}
+
+	return sanitized
+}
+
+// isAntigravitySchemaLeak reports whether an arguments object is a leaked JSON Schema
+// definition rather than real argument values. A lone schema keyword such as "pattern",
+// "format", or "type" is a valid argument name, so a single match is not enough. The
+// strip is gated on a structural signal that never appears as a plain argument value
+// ("properties", "additionalProperties", "$schema", "$ref", "definitions"), or on
+// {"type":"object"} accompanied by at least one other schema keyword.
+func isAntigravitySchemaLeak(obj map[string]json.RawMessage) bool {
+	for key := range obj {
+		switch key {
+		case "properties", "additionalProperties", "$schema", "$ref", "definitions":
+			return true
+		}
+	}
+	rawType, ok := obj["type"]
+	if !ok {
+		return false
+	}
+	var typeStr string
+	if json.Unmarshal(rawType, &typeStr) != nil || typeStr != "object" {
+		return false
+	}
+	for key := range obj {
+		if key != "type" && antigravitySchemaFields[key] {
+			return true
+		}
+	}
+	return false
 }
 
 func hasAntigravityStreamUsage(root gjson.Result) bool {
