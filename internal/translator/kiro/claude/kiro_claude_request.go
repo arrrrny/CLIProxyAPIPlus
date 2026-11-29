@@ -27,6 +27,7 @@ type KiroPayload struct {
 	ConversationState KiroConversationState `json:"conversationState"`
 	ProfileArn        string                `json:"profileArn,omitempty"`
 	InferenceConfig   *KiroInferenceConfig  `json:"inferenceConfig,omitempty"`
+	ToolConfig        *KiroToolConfig       `json:"toolConfig,omitempty"`
 }
 
 // KiroInferenceConfig contains inference parameters for the Kiro API.
@@ -34,6 +35,17 @@ type KiroInferenceConfig struct {
 	MaxTokens   int     `json:"maxTokens,omitempty"`
 	Temperature float64 `json:"temperature,omitempty"`
 	TopP        float64 `json:"topP,omitempty"`
+}
+
+// KiroToolConfig configures tool calling behavior for AWS Bedrock.
+// Required when toolUse or toolResult content blocks are present.
+type KiroToolConfig struct {
+	ToolChoice KiroToolChoice `json:"toolChoice"`
+}
+
+// KiroToolChoice specifies how the model should use tools.
+type KiroToolChoice struct {
+	Mode string `json:"mode"` // "AUTO", "ANY", or "NONE"
 }
 
 // KiroConversationState holds the conversation context
@@ -295,6 +307,18 @@ func BuildKiroPayload(claudeBody []byte, modelID, profileArn, origin string, isA
 		}
 	}
 
+	// Build toolConfig when tools are present
+	// AWS Bedrock requires this field when toolUse/toolResult blocks exist
+	var toolConfig *KiroToolConfig
+	if len(kiroTools) > 0 {
+		toolConfig = &KiroToolConfig{
+			ToolChoice: KiroToolChoice{
+				Mode: "AUTO", // Let model decide when to use tools
+			},
+		}
+		log.Debugf("kiro: added toolConfig with mode=AUTO for %d tools", len(kiroTools))
+	}
+
 	// Session IDs: extract from messages[].additional_kwargs (LangChain format) or random
 	conversationID := extractMetadataFromMessages(messages, "conversationId")
 	continuationID := extractMetadataFromMessages(messages, "continuationId")
@@ -312,6 +336,7 @@ func BuildKiroPayload(claudeBody []byte, modelID, profileArn, origin string, isA
 		},
 		ProfileArn:      profileArn,
 		InferenceConfig: inferenceConfig,
+		ToolConfig:      toolConfig,
 	}
 
 	// Only set AgentContinuationID if client provided
