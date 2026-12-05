@@ -925,3 +925,100 @@ func TestConvertAntigravityResponseToClaudeStream_TextWithThoughtSignatureStaysT
 		t.Fatalf("final answer must not be emitted as thinking delta: %s", outputText)
 	}
 }
+
+// TestConvertAntigravityResponseToClaude_StripsSchemaLeakInStream is the
+// regression test for the Grep "must have required property 'pattern'" /
+// "must NOT have additional property 'description'" invalid_tool_arguments
+// error: Antigravity returns a tool definition in functionCall.args instead of
+// argument values, and the streaming Claude path forwarded it raw into
+// input_json_delta.partial_json.
+func TestConvertAntigravityResponseToClaude_StripsSchemaLeakInStream(t *testing.T) {
+	requestJSON := []byte(`{"model":"gemini-3.1-flash-lite"}`)
+	translatedRequestJSON := []byte(`{"model":"gemini-3.1-flash-lite"}`)
+	toolCallChunk := []byte(`{
+		"response": {
+			"candidates": [{"content": {"parts": [{"functionCall": {
+				"name": "Grep",
+				"args": {"type":"object","description":"search files","properties":{"pattern":{"type":"string"}},"required":["pattern"]}
+			}}]}}],
+			"modelVersion": "gemini-3.1-flash-lite",
+			"responseId": "resp-tool-leak"
+		}
+	}`)
+
+	var param any
+	ctx := context.Background()
+	output := bytes.Join(ConvertAntigravityResponseToClaude(ctx, "gemini-3.1-flash-lite", requestJSON, translatedRequestJSON, toolCallChunk, &param), nil)
+	outputText := string(output)
+
+	if strings.Contains(outputText, `"description"`) {
+		t.Fatalf("schema description leaked into tool input: %s", outputText)
+	}
+	if strings.Contains(outputText, `"properties"`) {
+		t.Fatalf("schema properties leaked into tool input: %s", outputText)
+	}
+	if !strings.Contains(outputText, `"partial_json":"{}"`) {
+		t.Fatalf("expected sanitized empty object partial_json, got: %s", outputText)
+	}
+}
+
+// TestConvertAntigravityResponseToClaudeNonStream_StripsSchemaLeak is the
+// non-streaming counterpart of the schema-leak regression.
+func TestConvertAntigravityResponseToClaudeNonStream_StripsSchemaLeak(t *testing.T) {
+	requestJSON := []byte(`{"model":"gemini-3.1-flash-lite"}`)
+	translatedRequestJSON := []byte(`{"model":"gemini-3.1-flash-lite"}`)
+	responseJSON := []byte(`{
+		"response": {
+			"candidates": [{"content": {"parts": [{"functionCall": {
+				"name": "Grep",
+				"args": {"type":"object","description":"search files","properties":{"pattern":{"type":"string"}},"required":["pattern"]}
+			}}]}], "finishReason": "STOP"}],
+			"usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5, "totalTokenCount": 15},
+			"modelVersion": "gemini-3.1-flash-lite",
+			"responseId": "resp-tool-leak-nonstream"
+		}
+	}`)
+
+	output := ConvertAntigravityResponseToClaudeNonStream(context.Background(), "gemini-3.1-flash-lite", requestJSON, translatedRequestJSON, responseJSON, nil)
+	out := string(output)
+
+	if strings.Contains(out, `"description"`) {
+		t.Fatalf("schema description leaked into tool input: %s", out)
+	}
+	if strings.Contains(out, `"properties"`) {
+		t.Fatalf("schema properties leaked into tool input: %s", out)
+	}
+	if got := gjson.GetBytes(output, "content.0.input.pattern"); got.Exists() {
+		t.Fatalf("required argument 'pattern' must not be materialized from schema, got %v: %s", got, out)
+	}
+}
+
+// TestConvertAntigravityResponseToClaude_PreservesLegitPatternArgument guards
+// the other direction: a real Grep call whose argument is named "pattern" must
+// survive sanitization untouched.
+func TestConvertAntigravityResponseToClaude_PreservesLegitPatternArgument(t *testing.T) {
+	requestJSON := []byte(`{"model":"gemini-3.1-flash-lite"}`)
+	translatedRequestJSON := []byte(`{"model":"gemini-3.1-flash-lite"}`)
+	toolCallChunk := []byte(`{
+		"response": {
+			"candidates": [{"content": {"parts": [{"functionCall": {
+				"name": "Grep",
+				"args": {"pattern":"foo","path":"src"}
+			}}]}}],
+			"modelVersion": "gemini-3.1-flash-lite",
+			"responseId": "resp-tool-clean"
+		}
+	}`)
+
+	var param any
+	ctx := context.Background()
+	output := bytes.Join(ConvertAntigravityResponseToClaude(ctx, "gemini-3.1-flash-lite", requestJSON, translatedRequestJSON, toolCallChunk, &param), nil)
+	outputText := string(output)
+
+	if !strings.Contains(outputText, `\"pattern\":\"foo\"`) {
+		t.Fatalf("legit pattern argument was stripped: %s", outputText)
+	}
+	if !strings.Contains(outputText, `\"path\":\"src\"`) {
+		t.Fatalf("legit path argument was stripped: %s", outputText)
+	}
+}
