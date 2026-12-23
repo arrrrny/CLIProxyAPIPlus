@@ -262,7 +262,7 @@ func RequestedModelAliasFromContext(ctx context.Context) string {
 	}
 }
 
-// WithReasoningEffort stores the client-requested reasoning effort for usage sinks.
+// WithReasoningEffort stores the reasoning effort level in context.
 func WithReasoningEffort(ctx context.Context, effort string) context.Context {
 	if ctx == nil {
 		ctx = context.Background()
@@ -274,7 +274,7 @@ func WithReasoningEffort(ctx context.Context, effort string) context.Context {
 	return context.WithValue(ctx, reasoningEffortContextKey{}, effort)
 }
 
-// ReasoningEffortFromContext returns the client-requested reasoning effort stored in ctx.
+// ReasoningEffortFromContext returns the reasoning effort level stored in ctx.
 func ReasoningEffortFromContext(ctx context.Context) string {
 	if ctx == nil {
 		return ""

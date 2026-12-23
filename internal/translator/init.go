@@ -27,9 +27,26 @@ import (
 	_ "github.com/router-for-me/CLIProxyAPI/v8/internal/translator/openai/openai/chat-completions"
 	_ "github.com/router-for-me/CLIProxyAPI/v8/internal/translator/openai/openai/responses"
 
+<<<<<<< HEAD
 	_ "github.com/router-for-me/CLIProxyAPI/v8/internal/translator/antigravity/claude"
 	_ "github.com/router-for-me/CLIProxyAPI/v8/internal/translator/antigravity/gemini"
 	_ "github.com/router-for-me/CLIProxyAPI/v8/internal/translator/antigravity/interactions"
 	_ "github.com/router-for-me/CLIProxyAPI/v8/internal/translator/antigravity/openai/chat-completions"
 	_ "github.com/router-for-me/CLIProxyAPI/v8/internal/translator/antigravity/openai/responses"
+||||||| fde40c5a0
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/antigravity/claude"
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/antigravity/gemini"
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/antigravity/interactions"
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/antigravity/openai/chat-completions"
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/antigravity/openai/responses"
+=======
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/antigravity/claude"
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/antigravity/gemini"
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/antigravity/interactions"
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/antigravity/openai/chat-completions"
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/antigravity/openai/responses"
+
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/kiro/claude"
+	_ "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/kiro/openai"
+>>>>>>> sync
 )

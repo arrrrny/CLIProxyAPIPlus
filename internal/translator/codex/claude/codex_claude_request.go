@@ -6,10 +6,17 @@
 package claude
 
 import (
+<<<<<<< HEAD
 	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+||||||| fde40c5a0
+	"crypto/sha256"
+	"encoding/hex"
+=======
+	"encoding/base64"
+>>>>>>> sync
 	"fmt"
 	"strconv"
 	"strings"
@@ -731,6 +738,7 @@ func convertClaudeRequestToCodex(modelName string, inputRawJSON []byte, stream, 
 	}
 	translatorcommon.SetRawArrayItemsDoc(templateDoc, "input", inputItems)
 
+<<<<<<< HEAD
 	return templateDoc.Bytes(), drops.Err()
 }
 
@@ -740,15 +748,70 @@ func shortenCodexCallIDIfNeeded(id string) string {
 	const limit = 64
 	if len(id) <= limit {
 		return id
+||||||| fde40c5a0
+	return template
+}
+
+func codexClaudeTargetAcceptsGrokSignature(modelName string) bool {
+	baseModel := strings.ToLower(strings.TrimSpace(thinking.ParseSuffix(modelName).ModelName))
+	return strings.Contains(baseModel, "grok")
+}
+
+func normalizeCodexServiceTier(result gjson.Result) string {
+	if !result.Exists() || result.Type != gjson.String {
+		return ""
 	}
 
-	sum := sha256.Sum256([]byte(id))
-	suffix := "_" + hex.EncodeToString(sum[:8])
-	prefixLen := limit - len(suffix)
-	if prefixLen <= 0 {
-		return suffix[len(suffix)-limit:]
+	switch strings.ToLower(strings.TrimSpace(result.String())) {
+	case "fast", "priority":
+		return "priority"
+	default:
+		return ""
 	}
-	return id[:prefixLen] + suffix
+}
+
+// shortenCodexCallIDIfNeeded keeps Claude tool IDs within the OpenAI Responses
+// API call_id limit while preserving a stable, low-collision mapping.
+func shortenCodexCallIDIfNeeded(id string) string {
+	const limit = 64
+	if len(id) <= limit {
+		return id
+=======
+	return template
+}
+
+// isFernetLikeReasoningSignature checks only the encrypted_content envelope shape
+// observed in OpenAI reasoning signatures. It does not authenticate source or payload type.
+func isFernetLikeReasoningSignature(signature string) bool {
+	const (
+		fernetVersionLen = 1
+		fernetTimestamp  = 8
+		fernetIV         = 16
+		fernetHMAC       = 32
+		aesBlockSize     = 16
+	)
+
+	signature = strings.TrimSpace(signature)
+	if !strings.HasPrefix(signature, "gAAAA") {
+		return false
+	}
+
+	decoded, err := base64.URLEncoding.DecodeString(signature)
+	if err != nil {
+		decoded, err = base64.RawURLEncoding.DecodeString(signature)
+		if err != nil {
+			return false
+		}
+>>>>>>> sync
+	}
+
+	minLen := fernetVersionLen + fernetTimestamp + fernetIV + aesBlockSize + fernetHMAC
+	if len(decoded) < minLen || decoded[0] != 0x80 {
+		return false
+	}
+
+	ciphertextLen := len(decoded) - fernetVersionLen - fernetTimestamp - fernetIV - fernetHMAC
+	return ciphertextLen > 0 && ciphertextLen%aesBlockSize == 0
 }
 
 func isClaudeWebSearchToolType(toolType string) bool {
@@ -1480,4 +1543,22 @@ func codexToolResultDocumentParts(part ojson.Result) [][]byte {
 		return [][]byte{docPart}
 	}
 	return [][]byte{codexUnsupportedDocumentPart()}
+}
+
+func normalizeCodexServiceTier(result gjson.Result) string {
+	if !result.Exists() || result.Type != gjson.String {
+		return ""
+	}
+
+	switch strings.ToLower(strings.TrimSpace(result.String())) {
+	case "fast", "priority":
+		return "priority"
+	default:
+		return ""
+	}
+}
+
+func codexClaudeTargetAcceptsGrokSignature(modelName string) bool {
+	baseModel := strings.ToLower(strings.TrimSpace(thinking.ParseSuffix(modelName).ModelName))
+	return strings.Contains(baseModel, "grok")
 }

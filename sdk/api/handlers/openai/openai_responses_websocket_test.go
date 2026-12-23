@@ -4346,16 +4346,34 @@ func TestResponsesWebsocketPinnedAuthMatchesModel(t *testing.T) {
 		registry.GetGlobalRegistry().UnregisterClient(otherAuthID)
 	})
 
+<<<<<<< HEAD
 	if !handler.responsesWebsocketPinnedAuthMatchesModel(auth, modelA, modelA, false) {
+||||||| fde40c5a0
+	if !responsesWebsocketPinnedAuthMatchesModel(auth, modelA, modelA, false) {
+=======
+	if !responsesWebsocketPinnedAuthMatchesModel(auth, modelA, modelA, false, nil) {
+>>>>>>> sync
 		t.Fatal("expected registered auth to match its supported model")
 	}
+<<<<<<< HEAD
 	if handler.responsesWebsocketPinnedAuthMatchesModel(auth, modelB, modelA, false) {
+||||||| fde40c5a0
+	if responsesWebsocketPinnedAuthMatchesModel(auth, modelB, modelA, false) {
+=======
+	if responsesWebsocketPinnedAuthMatchesModel(auth, modelB, modelA, false, nil) {
+>>>>>>> sync
 		t.Fatal("registered auth matched an unsupported model from the same provider")
 	}
 
 	disabledAuth := auth.Clone()
 	disabledAuth.Disabled = true
+<<<<<<< HEAD
 	if handler.responsesWebsocketPinnedAuthMatchesModel(disabledAuth, modelA, modelA, false) {
+||||||| fde40c5a0
+	if responsesWebsocketPinnedAuthMatchesModel(disabledAuth, modelA, modelA, false) {
+=======
+	if responsesWebsocketPinnedAuthMatchesModel(disabledAuth, modelA, modelA, false, nil) {
+>>>>>>> sync
 		t.Fatal("disabled auth matched a model")
 	}
 
@@ -4363,18 +4381,42 @@ func TestResponsesWebsocketPinnedAuthMatchesModel(t *testing.T) {
 	cooldownAuth.ModelStates = map[string]*coreauth.ModelState{
 		modelA: {Unavailable: true, NextRetryAfter: time.Now().Add(time.Minute)},
 	}
+<<<<<<< HEAD
 	if handler.responsesWebsocketPinnedAuthMatchesModel(cooldownAuth, modelA, modelA, false) {
+||||||| fde40c5a0
+	if responsesWebsocketPinnedAuthMatchesModel(cooldownAuth, modelA, modelA, false) {
+=======
+	if responsesWebsocketPinnedAuthMatchesModel(cooldownAuth, modelA, modelA, false, nil) {
+>>>>>>> sync
 		t.Fatal("auth in model cooldown matched a model")
 	}
 
 	unregisteredAuth := &coreauth.Auth{ID: "unregistered-auth", Provider: "xai", Status: coreauth.StatusActive}
+<<<<<<< HEAD
 	if handler.responsesWebsocketPinnedAuthMatchesModel(unregisteredAuth, modelA, modelA, false) {
+||||||| fde40c5a0
+	if responsesWebsocketPinnedAuthMatchesModel(unregisteredAuth, modelA, modelA, false) {
+=======
+	if responsesWebsocketPinnedAuthMatchesModel(unregisteredAuth, modelA, modelA, false, nil) {
+>>>>>>> sync
 		t.Fatal("unregistered ordinary auth matched a model")
 	}
+<<<<<<< HEAD
 	if !handler.responsesWebsocketPinnedAuthMatchesModel(unregisteredAuth, modelA, modelA, true) {
+||||||| fde40c5a0
+	if !responsesWebsocketPinnedAuthMatchesModel(unregisteredAuth, modelA, modelA, true) {
+=======
+	if !responsesWebsocketPinnedAuthMatchesModel(unregisteredAuth, modelA, modelA, true, nil) {
+>>>>>>> sync
 		t.Fatal("expected Home runtime auth to match its pinned model")
 	}
+<<<<<<< HEAD
 	if handler.responsesWebsocketPinnedAuthMatchesModel(unregisteredAuth, modelB, modelA, true) {
+||||||| fde40c5a0
+	if responsesWebsocketPinnedAuthMatchesModel(unregisteredAuth, modelB, modelA, true) {
+=======
+	if responsesWebsocketPinnedAuthMatchesModel(unregisteredAuth, modelB, modelA, true, nil) {
+>>>>>>> sync
 		t.Fatal("Home runtime auth matched a different model")
 	}
 }

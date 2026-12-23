@@ -405,8 +405,13 @@ func (s *oauthSessionStore) IsPending(state, provider string) bool {
 	if !ok {
 		return false
 	}
-	if session.Completed || session.Status != "" {
-		return false
+	if session.Status != "" {
+		if !strings.EqualFold(session.Provider, "kiro") {
+			return false
+		}
+		if !strings.HasPrefix(session.Status, "device_code|") && !strings.HasPrefix(session.Status, "auth_url|") {
+			return false
+		}
 	}
 	if provider == "" {
 		return true
@@ -644,8 +649,40 @@ func ValidateOAuthState(state string) error {
 }
 
 func NormalizeOAuthProvider(provider string) (string, error) {
+<<<<<<< HEAD
 	if name := sdkAuth.OAuthSessionProvider(provider); name != "" {
 		return name, nil
+||||||| fde40c5a0
+	switch strings.ToLower(strings.TrimSpace(provider)) {
+	case "anthropic", "claude":
+		return "anthropic", nil
+	case "codex", "openai":
+		return "codex", nil
+	case "antigravity", "anti-gravity":
+		return "antigravity", nil
+	case "xai", "x-ai", "x.ai", "grok":
+		return "xai", nil
+	default:
+		return "", errUnsupportedOAuthFlow
+=======
+	switch strings.ToLower(strings.TrimSpace(provider)) {
+	case "anthropic", "claude":
+		return "anthropic", nil
+	case "codex", "openai":
+		return "codex", nil
+	case "gitlab":
+		return "gitlab", nil
+	case "gemini", "google":
+		return "gemini", nil
+	case "antigravity", "anti-gravity":
+		return "antigravity", nil
+	case "kiro":
+		return "kiro", nil
+	case "github":
+		return "github", nil
+	default:
+		return "", errUnsupportedOAuthFlow
+>>>>>>> sync
 	}
 	return "", errUnsupportedOAuthFlow
 }

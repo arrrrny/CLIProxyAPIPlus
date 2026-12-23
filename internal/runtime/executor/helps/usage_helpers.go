@@ -18,6 +18,7 @@ import (
 
 	"github.com/MoeForge/moego/ojson"
 	"github.com/gin-gonic/gin"
+<<<<<<< HEAD
 	"github.com/google/uuid"
 	"github.com/router-for-me/CLIProxyAPI/v8/internal/clienterror"
 	internalconfig "github.com/router-for-me/CLIProxyAPI/v8/internal/config"
@@ -29,6 +30,20 @@ import (
 	"github.com/router-for-me/CLIProxyAPI/v8/sdk/cliproxy/usage"
 	"github.com/router-for-me/CLIProxyAPI/v8/sdk/pluginapi"
 	log "github.com/sirupsen/logrus"
+||||||| fde40c5a0
+	internallogging "github.com/router-for-me/CLIProxyAPI/v7/internal/logging"
+	"github.com/router-for-me/CLIProxyAPI/v7/internal/thinking"
+	cliproxyauth "github.com/router-for-me/CLIProxyAPI/v7/sdk/cliproxy/auth"
+	"github.com/router-for-me/CLIProxyAPI/v7/sdk/cliproxy/usage"
+	"github.com/tidwall/gjson"
+	"github.com/tidwall/sjson"
+=======
+	"github.com/router-for-me/CLIProxyAPI/v7/internal/thinking"
+	cliproxyauth "github.com/router-for-me/CLIProxyAPI/v7/sdk/cliproxy/auth"
+	"github.com/router-for-me/CLIProxyAPI/v7/sdk/cliproxy/usage"
+	"github.com/tidwall/gjson"
+	"github.com/tidwall/sjson"
+>>>>>>> sync
 )
 
 type UsageReporter struct {
@@ -138,6 +153,7 @@ func NewUsageReporter(ctx context.Context, provider, model string, auth *cliprox
 	}
 	requestScopedCfg := cliproxyauth.RequestScopedErrorConfigFromContext(ctx)
 	reporter := &UsageReporter{
+<<<<<<< HEAD
 		requestID:        uuid.NewString(),
 		requestScopedCfg: requestScopedCfg,
 		traceID:          traceID,
@@ -159,6 +175,26 @@ func NewUsageReporter(ctx context.Context, provider, model string, auth *cliprox
 		serviceTier:      usage.ServiceTierFromContext(ctx),
 		generate:         usage.GenerateFromContext(ctx),
 		stream:           usage.StreamFromContext(ctx),
+||||||| fde40c5a0
+		provider:    provider,
+		model:       model,
+		alias:       strings.TrimSpace(alias),
+		requestedAt: time.Now(),
+		apiKey:      apiKey,
+		source:      resolveUsageSource(auth, apiKey),
+		authType:    resolveUsageAuthType(auth),
+		reasoning:   usage.ReasoningEffortFromContext(ctx),
+		serviceTier: usage.ServiceTierFromContext(ctx),
+		generate:    usage.GenerateFromContext(ctx),
+=======
+		provider:    provider,
+		model:       model,
+		alias:       strings.TrimSpace(alias),
+		requestedAt: time.Now(),
+		apiKey:      apiKey,
+		source:      resolveUsageSource(auth, apiKey),
+		authType:    resolveUsageAuthType(auth),
+>>>>>>> sync
 	}
 	if auth != nil {
 		reporter.authID = auth.ID
@@ -437,7 +473,7 @@ func (r *UsageReporter) PublishAdditionalModel(ctx context.Context, model string
 	if !ok {
 		return
 	}
-	r.publishRecord(ctx, record)
+	usage.PublishRecord(ctx, record)
 }
 
 // SetTranslatedRequestMetadata captures usage-relevant values from the final
@@ -739,7 +775,13 @@ func (r *UsageReporter) publishWithOutcome(ctx context.Context, detail usage.Det
 	}
 	detail = normalizeUsageDetailTotal(detail, r.provider, r.executorType)
 	r.once.Do(func() {
+<<<<<<< HEAD
 		r.publishAttemptRecord(ctx, r.buildRecord(detail, failed, fail))
+||||||| fde40c5a0
+		r.publishRecord(ctx, r.buildRecord(detail, failed, fail))
+=======
+		usage.PublishRecord(ctx, r.buildRecord(detail, failed, fail))
+>>>>>>> sync
 	})
 }
 
@@ -767,10 +809,17 @@ func (r *UsageReporter) EnsurePublished(ctx context.Context) {
 		return
 	}
 	r.once.Do(func() {
+<<<<<<< HEAD
 		r.publishAttemptRecord(ctx, r.buildRecord(usage.Detail{}, false, usage.Failure{}))
+||||||| fde40c5a0
+		r.publishRecord(ctx, r.buildRecord(usage.Detail{}, false, usage.Failure{}))
+=======
+		usage.PublishRecord(ctx, r.buildRecord(usage.Detail{}, false, usage.Failure{}))
+>>>>>>> sync
 	})
 }
 
+<<<<<<< HEAD
 // publishAttemptRecord emits the record for one upstream attempt and the
 // observability warnings that belong to the attempt rather than to a single event.
 func (r *UsageReporter) publishAttemptRecord(ctx context.Context, record usage.Record) {
@@ -826,6 +875,14 @@ func (r *UsageReporter) AccessProvider() string {
 	return r.accessProvider
 }
 
+||||||| fde40c5a0
+func (r *UsageReporter) publishRecord(ctx context.Context, record usage.Record) {
+	record.ResponseHeaders = internallogging.GetResponseHeaders(ctx)
+	usage.PublishRecord(ctx, record)
+}
+
+=======
+>>>>>>> sync
 func (r *UsageReporter) buildRecord(detail usage.Detail, failed bool, failures ...usage.Failure) usage.Record {
 	var fail usage.Failure
 	if len(failures) > 0 {
@@ -848,6 +905,7 @@ func (r *UsageReporter) buildRecordForModel(model string, detail usage.Detail, f
 		responseModel = r.ResponseModel()
 	}
 	return usage.Record{
+<<<<<<< HEAD
 		RequestID:            r.requestID,
 		TraceID:              r.traceID,
 		SelectionID:          r.selectionID,
@@ -881,6 +939,41 @@ func (r *UsageReporter) buildRecordForModel(model string, detail usage.Detail, f
 		Failed:               failed,
 		Fail:                 fail,
 		Detail:               detail,
+||||||| fde40c5a0
+		Provider:            r.provider,
+		ExecutorType:        r.executorType,
+		Model:               model,
+		Alias:               r.alias,
+		Source:              r.source,
+		APIKey:              r.apiKey,
+		AuthID:              r.authID,
+		AuthIndex:           r.authIndex,
+		AuthType:            r.authType,
+		ReasoningEffort:     r.reasoning,
+		ServiceTier:         r.serviceTier,
+		ResponseServiceTier: strings.TrimSpace(detail.ResponseServiceTier),
+		Generate:            usage.GenerateFlag(r.generate),
+		RequestedAt:         r.requestedAt,
+		Latency:             r.latency(),
+		TTFT:                r.ttftDuration(),
+		Failed:              failed,
+		Fail:                fail,
+		Detail:              detail,
+=======
+		Provider:    r.provider,
+		Model:       model,
+		Alias:       r.alias,
+		Source:      r.source,
+		APIKey:      r.apiKey,
+		AuthID:      r.authID,
+		AuthIndex:   r.authIndex,
+		AuthType:    r.authType,
+		RequestedAt: r.requestedAt,
+		Latency:     r.latency(),
+		Failed:      failed,
+		Fail:        fail,
+		Detail:      detail,
+>>>>>>> sync
 	}
 }
 
@@ -3043,7 +3136,45 @@ func ParseOpenAIStreamUsage(line []byte) (usage.Detail, bool) {
 	if detail.UpstreamServiceTier == "" {
 		detail.UpstreamServiceTier = detail.ResponseServiceTier
 	}
+<<<<<<< HEAD
 	return detail, ok || detail.ResponseServiceTier != ""
+||||||| fde40c5a0
+	detail := parseOpenAIStyleUsageNode(usageNode)
+	detail.ResponseServiceTier = responseServiceTier
+	return detail, true
+=======
+
+	inputNode := usageNode.Get("prompt_tokens")
+	if !inputNode.Exists() {
+		inputNode = usageNode.Get("input_tokens")
+	}
+	outputNode := usageNode.Get("completion_tokens")
+	if !outputNode.Exists() {
+		outputNode = usageNode.Get("output_tokens")
+	}
+	detail := usage.Detail{
+		InputTokens:  inputNode.Int(),
+		OutputTokens: outputNode.Int(),
+		TotalTokens:  usageNode.Get("total_tokens").Int(),
+	}
+
+	cached := usageNode.Get("prompt_tokens_details.cached_tokens")
+	if !cached.Exists() {
+		cached = usageNode.Get("input_tokens_details.cached_tokens")
+	}
+	if cached.Exists() {
+		detail.CachedTokens = cached.Int()
+	}
+
+	reasoning := usageNode.Get("completion_tokens_details.reasoning_tokens")
+	if !reasoning.Exists() {
+		reasoning = usageNode.Get("output_tokens_details.reasoning_tokens")
+	}
+	if reasoning.Exists() {
+		detail.ReasoningTokens = reasoning.Int()
+	}
+	return detail, true
+>>>>>>> sync
 }
 
 func ParseClaudeUsage(data []byte) usage.Detail {
@@ -4261,6 +4392,49 @@ func invalidUsageTokenBreakdown(total int64) usage.TokenBreakdown {
 		TotalTokens:        total,
 		UnclassifiedTokens: total,
 	}
+}
+
+func hasGeminiFamilyUsageTokenFields(node gjson.Result) bool {
+	return node.Get("promptTokenCount").Exists() ||
+		node.Get("candidatesTokenCount").Exists() ||
+		node.Get("thoughtsTokenCount").Exists() ||
+		node.Get("totalTokenCount").Exists() ||
+		node.Get("cachedContentTokenCount").Exists()
+}
+
+func ParseGeminiCLIUsage(data []byte) usage.Detail {
+	usageNode := gjson.ParseBytes(data)
+	node := firstExistingUsageNode(usageNode,
+		"response.usageMetadata",
+		"response.usage_metadata",
+		"usageMetadata",
+		"usage_metadata",
+	)
+	if !node.Exists() {
+		return usage.Detail{}
+	}
+	return parseGeminiFamilyUsageDetail(node)
+}
+
+func ParseGeminiCLIStreamUsage(line []byte) (usage.Detail, bool) {
+	payload := jsonPayload(line)
+	if len(payload) == 0 || !gjson.ValidBytes(payload) {
+		return usage.Detail{}, false
+	}
+	root := gjson.ParseBytes(payload)
+	node := firstExistingUsageNode(root,
+		"response.usageMetadata",
+		"response.usage_metadata",
+		"usageMetadata",
+		"usage_metadata",
+	)
+	if !node.Exists() {
+		return usage.Detail{}, false
+	}
+	if !hasGeminiFamilyUsageTokenFields(node) {
+		return usage.Detail{}, false
+	}
+	return parseGeminiFamilyUsageDetail(node), true
 }
 
 func ParseAntigravityUsage(data []byte) usage.Detail {

@@ -113,6 +113,7 @@ type SDKConfig struct {
 	// NonStreamKeepAliveInterval controls how often blank lines are emitted for non-streaming responses.
 	// <= 0 disables keep-alives. Value is in seconds.
 	NonStreamKeepAliveInterval int `yaml:"nonstream-keepalive-interval,omitempty" json:"nonstream-keepalive-interval,omitempty"`
+<<<<<<< HEAD
 
 	// CooldownStatusCode configures the client-facing HTTP status code returned
 	// when all eligible credentials for a model are cooling down.
@@ -463,6 +464,29 @@ func parseCodexWebSearchResultCacheTTL(raw string) (time.Duration, error) {
 type ClaudeCodeConfig struct {
 	// DisableCloakingModelList disables model ID cloaking in Anthropic model list responses.
 	DisableCloakingModelList bool `yaml:"disable-cloaking-model-list" json:"disable-cloaking-model-list"`
+||||||| fde40c5a0
+=======
+
+	// EnableGeminiCLIEndpoint controls whether Gemini CLI internal endpoints (/v1internal:*) are enabled.
+	EnableGeminiCLIEndpoint bool `yaml:"enable-gemini-cli-endpoint" json:"enable-gemini-cli-endpoint"`
+
+	// ProxyEnabledByDefault controls whether the global proxy is enabled by default for all providers.
+	// When false (default), providers must explicitly configure a proxy URL to use proxy.
+	// When true, the global proxy URL is used as fallback for providers without explicit proxy configuration.
+	ProxyEnabledByDefault bool `yaml:"proxy-enabled-by-default" json:"proxy-enabled-by-default"`
+
+	// PropagateInAPI controls which provider catalogs are published in the generated
+	// /api.json document. Keys are provider identifiers (e.g. "kiro", "claude",
+	// "opencode", "opencode-go", "openrouter", "z-ai", "kilo"); a value of true
+	// publishes that provider's models, false (or an absent key) hides them.
+	// When the map is empty or unset, every provider is published (legacy behavior).
+	//
+	// The allowlist also bounds request routing: a provider that is not published
+	// cannot be dispatched to, so a model the catalog never advertised cannot be
+	// used to spend a subscription the operator excluded. Models resolve to their
+	// remaining providers, or to "unknown provider" when none survive.
+	PropagateInAPI map[string]bool `yaml:"propagate_in_api" json:"propagate_in_api"`
+>>>>>>> sync
 }
 
 // StreamingConfig holds server streaming behavior configuration.

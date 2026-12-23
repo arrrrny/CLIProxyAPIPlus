@@ -578,6 +578,7 @@ func ConvertAntigravityResponseToClaude(ctx context.Context, _ string, originalR
 				appendEvent("content_block_start", dataDoc.String())
 
 				if fcArgsResult := functionCallResult.Get("args"); fcArgsResult.Exists() {
+<<<<<<< HEAD
 					cleanArgs := util.CleanClaudeToolArgumentsWithTranslated(fcArgsResult.Raw, fcName, originalRequestRawJSON, requestRawJSON)
 					if params.CurrentToolIsParameterless {
 						if !params.CurrentToolInputEmitted {
@@ -590,6 +591,14 @@ func ConvertAntigravityResponseToClaude(ctx context.Context, _ string, originalR
 					} else if cleanArgs != "" {
 						appendToolInputObject(cleanArgs)
 					}
+||||||| fde40c5a0
+					data, _ = sjson.SetBytes([]byte(fmt.Sprintf(`{"type":"content_block_delta","index":%d,"delta":{"type":"input_json_delta","partial_json":""}}`, params.ResponseIndex)), "delta.partial_json", fcArgsResult.Raw)
+					appendEvent("content_block_delta", string(data))
+=======
+					sanitizedArgs := translatorcommon.SanitizeToolArguments([]byte(fcArgsResult.Raw))
+					data, _ = sjson.SetBytes([]byte(fmt.Sprintf(`{"type":"content_block_delta","index":%d,"delta":{"type":"input_json_delta","partial_json":""}}`, params.ResponseIndex)), "delta.partial_json", string(sanitizedArgs))
+					appendEvent("content_block_delta", string(data))
+>>>>>>> sync
 				}
 				params.ResponseType = 3
 				params.HasContent = true
@@ -951,6 +960,7 @@ func ConvertAntigravityResponseToClaudeNonStream(ctx context.Context, _ string, 
 				hasVisibleOutput = true
 
 				name := util.RestoreSanitizedToolName(toolNameMap, functionCall.Get("name").String())
+<<<<<<< HEAD
 				if !isClaudeTarget && signature != "" && !signatureAttachedToThought {
 					appendSignatureCarrier(signature, geminiClaudeCarrierNext, geminiClaudeCarrierFunction)
 				}
@@ -960,6 +970,26 @@ func ConvertAntigravityResponseToClaudeNonStream(ctx context.Context, _ string, 
 				_ = toolBlockDoc.Set("name", name)
 				if isClaudeTarget && signature != "" {
 					_ = toolBlockDoc.Set("signature", formatClaudeSignatureValue(modelName, signature))
+||||||| fde40c5a0
+				toolIDCounter++
+				toolBlock := []byte(`{"type":"tool_use","id":"","name":"","input":{}}`)
+				toolBlock, _ = sjson.SetBytes(toolBlock, "id", fmt.Sprintf("tool_%d", toolIDCounter))
+				toolBlock, _ = sjson.SetBytes(toolBlock, "name", name)
+
+				if args := functionCall.Get("args"); args.Exists() && args.Raw != "" && gjson.Valid(args.Raw) && args.IsObject() {
+					toolBlock, _ = sjson.SetRawBytes(toolBlock, "input", []byte(args.Raw))
+=======
+				toolIDCounter++
+				toolBlock := []byte(`{"type":"tool_use","id":"","name":"","input":{}}`)
+				toolBlock, _ = sjson.SetBytes(toolBlock, "id", fmt.Sprintf("tool_%d", toolIDCounter))
+				toolBlock, _ = sjson.SetBytes(toolBlock, "name", name)
+
+				if args := functionCall.Get("args"); args.Exists() && args.Raw != "" && gjson.Valid(args.Raw) && args.IsObject() {
+					sanitizedArgs := translatorcommon.SanitizeToolArguments([]byte(args.Raw))
+					if gjson.ValidBytes(sanitizedArgs) && gjson.ParseBytes(sanitizedArgs).IsObject() {
+						toolBlock, _ = sjson.SetRawBytes(toolBlock, "input", sanitizedArgs)
+					}
+>>>>>>> sync
 				}
 
 				if args := functionCall.Get("args"); args.Exists() && args.Raw != "" && ojson.Valid(args.Raw) && args.IsObject() {

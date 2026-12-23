@@ -208,6 +208,7 @@ func (m *Manager) Login(ctx context.Context, provider string, cfg *config.Config
 	}
 	return record, savedPath, nil
 }
+<<<<<<< HEAD
 
 func configWithLoginProxy(cfg *config.Config, proxyURL string) *config.Config {
 	if cfg == nil {
@@ -272,3 +273,19 @@ func adoptLegacyXAIFileName(record, legacy *coreauth.Auth) {
 		}
 	}
 }
+||||||| fde40c5a0
+=======
+
+// SaveAuth persists an auth record directly without going through the login flow.
+func (m *Manager) SaveAuth(record *coreauth.Auth, cfg *config.Config) (string, error) {
+	if m.store == nil {
+		return "", fmt.Errorf("no store configured")
+	}
+	if cfg != nil {
+		if dirSetter, ok := m.store.(interface{ SetBaseDir(string) }); ok {
+			dirSetter.SetBaseDir(cfg.AuthDir)
+		}
+	}
+	return m.store.Save(context.Background(), record)
+}
+>>>>>>> sync

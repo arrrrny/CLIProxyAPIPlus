@@ -34,6 +34,7 @@ func defaultWatcherFactory(configPath, authDir string, reload func(*config.Confi
 		dispatchRuntimeUpdate: func(update watcher.AuthUpdate) bool {
 			return w.DispatchRuntimeAuthUpdate(update)
 		},
+<<<<<<< HEAD
 		dispatchPersistedAuth: func(update watcher.AuthUpdate) bool {
 			return w.DispatchPersistedAuthUpdate(update)
 		},
@@ -45,6 +46,16 @@ func defaultWatcherFactory(configPath, authDir string, reload func(*config.Confi
 		},
 		setPluginAuthParser: func(parser PluginAuthParser) {
 			w.SetPluginAuthParser(parser)
+||||||| fde40c5a0
+		dispatchPersistedAuth: func(update watcher.AuthUpdate) bool {
+			return w.DispatchPersistedAuthUpdate(update)
+		},
+		setPluginAuthParser: func(parser PluginAuthParser) {
+			w.SetPluginAuthParser(parser)
+=======
+		notifyTokenRefreshed: func(tokenID, accessToken, refreshToken, expiresAt string) {
+			w.NotifyTokenRefreshed(tokenID, accessToken, refreshToken, expiresAt)
+>>>>>>> sync
 		},
 		reloadConfigIfChanged: func() {
 			w.ReloadConfigIfChanged()

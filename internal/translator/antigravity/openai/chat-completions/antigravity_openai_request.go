@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strings"
 
+<<<<<<< HEAD
 	"github.com/MoeForge/moego/ojson"
 	"github.com/router-for-me/CLIProxyAPI/v8/internal/registry"
 	"github.com/router-for-me/CLIProxyAPI/v8/internal/thinking"
@@ -15,6 +16,16 @@ import (
 	"github.com/router-for-me/CLIProxyAPI/v8/internal/translator/gemini/common"
 	"github.com/router-for-me/CLIProxyAPI/v8/internal/util"
 	sdktranslator "github.com/router-for-me/CLIProxyAPI/v8/sdk/translator"
+||||||| fde40c5a0
+	translatorcommon "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/common"
+	"github.com/router-for-me/CLIProxyAPI/v7/internal/translator/gemini/common"
+	"github.com/router-for-me/CLIProxyAPI/v7/internal/util"
+=======
+	sigcompat "github.com/router-for-me/CLIProxyAPI/v7/internal/signature"
+	translatorcommon "github.com/router-for-me/CLIProxyAPI/v7/internal/translator/common"
+	"github.com/router-for-me/CLIProxyAPI/v7/internal/translator/gemini/common"
+	"github.com/router-for-me/CLIProxyAPI/v7/internal/util"
+>>>>>>> sync
 	log "github.com/sirupsen/logrus"
 )
 
@@ -358,10 +369,40 @@ func convertOpenAIRequestToAntigravityChat(modelName string, inputRawJSON []byte
 						}
 					}
 				}
+<<<<<<< HEAD
 				// Whitespace-only text is forwarded but never keeps an emptied turn alive.
 				drops.EndTurn(translatorcommon.CountSendableGeminiParts(partItems))
 				if len(partItems) > 0 {
 					appendContent("user", partItems)
+||||||| fde40c5a0
+				contentItems = append(contentItems, antigravityOpenAIContent("user", partItems))
+			} else if role == "assistant" {
+				partItems := make([][]byte, 0, 4)
+				if reasoningContent := m.Get("reasoning_content"); reasoningContent.Type == gjson.String && reasoningContent.String() != "" {
+					part := antigravityOpenAITextPart(reasoningContent.String())
+					part, _ = sjson.SetBytes(part, "thought", true)
+					part, _ = sjson.SetBytes(part, "thoughtSignature", antigravityFunctionThoughtSignature)
+					partItems = append(partItems, part)
+=======
+				contentItems = append(contentItems, antigravityOpenAIContent("user", partItems))
+			} else if role == "assistant" {
+				partItems := make([][]byte, 0, 4)
+				if reasoningContent := m.Get("reasoning_content"); reasoningContent.Type == gjson.String && reasoningContent.String() != "" {
+					// Antigravity Claude validates thinking signatures, so the Gemini bypass
+					// sentinel is rejected with "Invalid `signature` in `thinking` block". The
+					// OpenAI chat-completions response path never returns a real signature to
+					// the client, so a replayed reasoning block cannot be made replay-safe here
+					// and is dropped instead. The OpenAI Responses path round-trips the
+					// signature via encrypted_content and keeps the block.
+					if sigcompat.SignatureProviderFromModelName(modelName) == sigcompat.SignatureProviderClaude {
+						logDroppedAntigravityClaudeReasoning(modelName, i, reasoningContent.String())
+					} else {
+						part := antigravityOpenAITextPart(reasoningContent.String())
+						part, _ = sjson.SetBytes(part, "thought", true)
+						part, _ = sjson.SetBytes(part, "thoughtSignature", antigravityFunctionThoughtSignature)
+						partItems = append(partItems, part)
+					}
+>>>>>>> sync
 				}
 			} else if role == "assistant" {
 				hasEncounteredConversation = true
@@ -1028,4 +1069,17 @@ func antigravityDemotedSystemText(text string, isDemoted bool) string {
 		return text
 	}
 	return translatorcommon.SystemReminderText(text)
+}
+
+func logDroppedAntigravityClaudeReasoning(modelName string, messageIndex int, reasoning string) {
+	log.WithFields(log.Fields{
+		"component":       "signature_sanitizer",
+		"translator":      "antigravity_openai_chat_completions",
+		"target_provider": string(sigcompat.SignatureProviderClaude),
+		"action":          "drop_thinking_block",
+		"reason":          "missing_or_incompatible_signature",
+		"model":           modelName,
+		"message_index":   messageIndex,
+		"reasoning_bytes": len(reasoning),
+	}).Debug("antigravity chat completions translator: dropped replayed Claude reasoning block because the OpenAI wire format carries no thinking signature")
 }

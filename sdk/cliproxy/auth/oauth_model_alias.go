@@ -604,8 +604,15 @@ func modelAliasChannel(auth *Auth) string {
 // and auth kind. Returns empty string if the provider/authKind combination doesn't support
 // OAuth model alias (e.g., API key authentication).
 //
+<<<<<<< HEAD
 // Built-in channels include vertex, aistudio, antigravity, claude, codex, kimi, xai, meta, and copilot.
 // Plugin OAuth providers use their normalized provider key as the channel.
+||||||| fde40c5a0
+// Built-in channels: vertex, aistudio, antigravity, claude, codex, kimi.
+// Plugin OAuth providers use their normalized provider key as the channel.
+=======
+// Supported channels: gemini-cli, vertex, aistudio, antigravity, claude, codex, iflow, kiro, github-copilot, kimi.
+>>>>>>> sync
 func OAuthModelAliasChannel(provider, authKind string) string {
 	provider = strings.ToLower(strings.TrimSpace(provider))
 	authKind = normalizeOAuthModelAliasAuthKind(authKind)
@@ -621,7 +628,13 @@ func OAuthModelAliasChannel(provider, authKind string) string {
 		return "claude"
 	case "codex":
 		return "codex"
+<<<<<<< HEAD
 	case "aistudio", "antigravity", "google-ultra", "kimi", "kimi-ai", "kimi.ai", "kimi.com", "xai", "meta":
+||||||| fde40c5a0
+	case "aistudio", "antigravity", "kimi":
+=======
+	case "gemini-cli", "aistudio", "antigravity", "iflow", "kiro", "github-copilot", "kimi":
+>>>>>>> sync
 		return provider
 	default:
 		return provider

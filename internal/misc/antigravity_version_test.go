@@ -27,6 +27,7 @@ func TestAntigravityLatestVersionUsesCurrentHubFallback(t *testing.T) {
 	defer restore()
 
 	version := AntigravityLatestVersion()
+<<<<<<< HEAD
 	if version != antigravityFallbackVersion {
 		t.Fatalf("AntigravityLatestVersion() = %q, want %q", version, antigravityFallbackVersion)
 	}
@@ -43,6 +44,13 @@ func TestAntigravityFallbackVersionMeetsBackendFloor(t *testing.T) {
 	}
 	if major < floorMajor || (major == floorMajor && minor < floorMinor) {
 		t.Fatalf("antigravityFallbackVersion = %q, want at least %d.%d.0", antigravityFallbackVersion, floorMajor, floorMinor)
+||||||| fde40c5a0
+	if version != "2.2.1" {
+		t.Fatalf("AntigravityLatestVersion() = %q, want %q", version, "2.2.1")
+=======
+	if version != "2.15.1" {
+		t.Fatalf("AntigravityLatestVersion() = %q, want %q", version, "2.15.1")
+>>>>>>> sync
 	}
 }
 

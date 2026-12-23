@@ -25,7 +25,28 @@ const (
 	// Antigravity represents the Antigravity response format identifier.
 	Antigravity = "antigravity"
 
-	// Interactions represents the Google Interactions API format identifier.
+	// Kiro represents the AWS CodeWhisperer (Kiro) provider identifier.
+	Kiro = "kiro"
+
+	// Kilo represents the Kilo AI provider identifier.
+	Kilo = "kilo"
+
+	// OpenRouter represents the OpenRouter provider identifier.
+	OpenRouter = "openrouter"
+
+	// OpenCode represents the OpenCode provider identifier.
+	OpenCode = "opencode"
+
+	// OpenCodeGo represents the OpenCode Go (mimo) provider identifier.
+	OpenCodeGo = "opencode-go"
+
+	// ZAi represents the z.ai provider identifier.
+	ZAi = "z-ai"
+
+	// GeminiCLI represents the Google Gemini CLI provider identifier.
+	GeminiCLI = "gemini-cli"
+
+	// Interactions represents the Google Interactions provider identifier.
 	Interactions = "interactions"
 
 	// GoogleUltra represents the Google AI Ultra OAuth provider identifier.

@@ -85,6 +85,8 @@ type ModelInfo struct {
 	MaxCompletionTokens int `json:"max_completion_tokens,omitempty"`
 	// SupportedParameters lists supported parameters
 	SupportedParameters []string `json:"supported_parameters,omitempty"`
+	// SupportedEndpoints lists supported API endpoints (e.g., "/chat/completions", "/responses").
+	SupportedEndpoints []string `json:"supported_endpoints,omitempty"`
 	// SupportedInputModalities lists supported input modalities (e.g., TEXT, IMAGE, VIDEO, AUDIO)
 	SupportedInputModalities []string `json:"supportedInputModalities,omitempty"`
 	// SupportedOutputModalities lists supported output modalities (e.g., TEXT, IMAGE)
@@ -811,19 +813,45 @@ func (r *ModelRegistry) registerClientLocked(clientID, clientProvider string, mo
 	for _, id := range uniqueModelIDs {
 		model := newModels[id]
 		if reg, ok := r.models[id]; ok {
+<<<<<<< HEAD
 			hasWebSearch := model.SupportsWebSearch || r.hasClientSupportingWebSearchLocked(id, "", clientID)
+||||||| fde40c5a0
+=======
+			prev := reg.Info
+>>>>>>> sync
 			reg.Info = cloneModelInfo(model)
+<<<<<<< HEAD
 			reg.Info.SupportsWebSearch = hasWebSearch
+||||||| fde40c5a0
+=======
+			// Preserve an existing known context window when the incoming model
+			// reports none, so a windowless client registration (e.g. opencode)
+			// does not zero a curated window already in the catalog (FR-003/FR-008).
+			if prev != nil {
+				if reg.Info.ContextLength <= 0 && prev.ContextLength > 0 {
+					reg.Info.ContextLength = prev.ContextLength
+				}
+				if reg.Info.MaxCompletionTokens <= 0 && prev.MaxCompletionTokens > 0 {
+					reg.Info.MaxCompletionTokens = prev.MaxCompletionTokens
+				}
+			}
+>>>>>>> sync
 			if provider != "" {
 				if reg.InfoByProvider == nil {
 					reg.InfoByProvider = make(map[string]*ModelInfo)
 				}
+<<<<<<< HEAD
 				hasProvWebSearch := model.SupportsWebSearch || r.hasClientSupportingWebSearchLocked(id, provider, clientID)
 				reg.InfoByProvider[provider] = cloneModelInfo(model)
 				reg.InfoByProvider[provider].SupportsWebSearch = hasProvWebSearch
 			}
 			if providerChanged && oldProvider != "" && reg.InfoByProvider != nil && reg.InfoByProvider[oldProvider] != nil {
 				reg.InfoByProvider[oldProvider].SupportsWebSearch = r.hasClientSupportingWebSearchLocked(id, oldProvider, clientID)
+||||||| fde40c5a0
+				reg.InfoByProvider[provider] = cloneModelInfo(model)
+=======
+				reg.InfoByProvider[provider] = cloneModelInfo(reg.Info)
+>>>>>>> sync
 			}
 			reg.LastUpdated = now
 			// Only conditional replacements preserve scheduling state for retained
@@ -2388,21 +2416,35 @@ func (r *ModelRegistry) convertModelToMap(model *ModelInfo, handlerType string) 
 		if model.Description != "" {
 			result["description"] = model.Description
 		}
+		// Prefer the OpenAI-style context window; fall back to the Gemini-native
+		// inputTokenLimit so Gemini-family models (which only carry
+		// inputTokenLimit/outputTokenLimit) still expose a context window on the
+		// OpenAI-compatible /v1/models and /api.json endpoints.
 		if model.ContextLength > 0 {
 			result["context_length"] = model.ContextLength
+		} else if model.InputTokenLimit > 0 {
+			result["context_length"] = model.InputTokenLimit
 		}
 		if model.MaxContextLength > 0 {
 			result["max_context_length"] = model.MaxContextLength
 		}
 		if model.MaxCompletionTokens > 0 {
 			result["max_completion_tokens"] = model.MaxCompletionTokens
+		} else if model.OutputTokenLimit > 0 {
+			result["max_completion_tokens"] = model.OutputTokenLimit
 		}
 		if len(model.SupportedParameters) > 0 {
 			result["supported_parameters"] = append([]string(nil), model.SupportedParameters...)
 		}
+		if len(model.SupportedEndpoints) > 0 {
+			result["supported_endpoints"] = model.SupportedEndpoints
+		}
 		return result
 
-	case "claude":
+	case "claude", "kiro", "antigravity":
+		// Claude, Kiro, and Antigravity all use Claude-compatible format for Claude Code client.
+		// Synced from upstream CLIProxyAPI: Claude Code expects max_input_tokens/max_tokens
+		// (not context_length/max_completion_tokens) to correctly size conversation context.
 		result := map[string]any{
 			"id":       model.ID,
 			"object":   "model",
@@ -2417,6 +2459,21 @@ func (r *ModelRegistry) convertModelToMap(model *ModelInfo, handlerType string) 
 		} else {
 			result["display_name"] = model.ID
 		}
+		// Add thinking support for Claude Code client
+		// Claude Code checks for "thinking" field (simple boolean) to enable tab toggle
+		// Also add "extended_thinking" for detailed budget info
+		if model.Thinking != nil {
+			result["thinking"] = true
+			result["extended_thinking"] = map[string]any{
+				"supported":       true,
+				"min":             model.Thinking.Min,
+				"max":             model.Thinking.Max,
+				"zero_allowed":    model.Thinking.ZeroAllowed,
+				"dynamic_allowed": model.Thinking.DynamicAllowed,
+			}
+		}
+		// Claude-native token limit fields expected by Claude Code.
+		// Falls back to documented defaults when the model carries no explicit limit.
 		maxInput := model.ContextLength
 		if maxInput <= 0 {
 			maxInput = DefaultClaudeMaxInputTokens
