@@ -531,9 +531,10 @@ func (m *Manager) Execute(ctx context.Context, providers []string, req cliproxye
 			continuitySession.terminated = true
 			break
 		}
+		triedBefore := len(attemptedAuths)
 		roundAttempted := make(map[string]struct{})
 		roundOpts := withAttemptedAuthTracker(opts, roundAttempted)
-		resp, errExec := m.executeMixedOnce(ctx, normalized, req, roundOpts, maxRetryCredentials, attempt, defaultRequestRetry)
+		resp, errExec := m.executeMixedOnce(withRequestTriedAuths(ctx, attemptedAuths), normalized, req, roundOpts, maxRetryCredentials, attempt, defaultRequestRetry)
 		if len(roundAttempted) > 0 {
 			continuitySession.priorAttemptSeen = true
 			for authID := range roundAttempted {
@@ -587,6 +588,9 @@ func (m *Manager) Execute(ctx context.Context, providers []string, req cliproxye
 		continuitySession.priorAttemptSeen = true
 		if upstreamAttempted {
 			preferredUpstreamErr = errExec
+		}
+		if lastErr != nil && len(attemptedAuths) == triedBefore {
+			break
 		}
 		lastErr = keepPreferredCandidateError(lastErr, errExec)
 		if upstreamAttempted && m.isCodexAttemptFailure(errExec, roundAttempted) {
@@ -709,9 +713,10 @@ func (m *Manager) ExecuteCount(ctx context.Context, providers []string, req clip
 	attemptedAuths := make(map[string]struct{})
 	retryModel := authSelectionModelFromOptions(opts, req.Model)
 	for attempt := 0; ; attempt++ {
+		triedBefore := len(attemptedAuths)
 		roundAttempted := make(map[string]struct{})
 		roundOpts := withAttemptedAuthTracker(opts, roundAttempted)
-		resp, errExec := m.executeCountMixedOnce(ctx, normalized, req, roundOpts, maxRetryCredentials, attempt, defaultRequestRetry)
+		resp, errExec := m.executeCountMixedOnce(withRequestTriedAuths(ctx, attemptedAuths), normalized, req, roundOpts, maxRetryCredentials, attempt, defaultRequestRetry)
 		for authID := range roundAttempted {
 			attemptedAuths[authID] = struct{}{}
 		}
@@ -739,6 +744,9 @@ func (m *Manager) ExecuteCount(ctx context.Context, providers []string, req clip
 		observeSelectionCooldownDeadline(&selectionCooldownDeadline, errExec, time.Now())
 		if hasUpstreamExecutionAttempt(errExec) {
 			preferredUpstreamErr = errExec
+		}
+		if lastErr != nil && len(attemptedAuths) == triedBefore {
+			break
 		}
 		lastErr = keepPreferredCandidateError(lastErr, errExec)
 		wait, shouldRetry := m.shouldRetryAfterErrorWithAttempted(ctx, opts, errExec, attempt, normalized, retryModel, maxWait, -1, defaultRequestRetry, roundAttempted)
@@ -843,11 +851,12 @@ func (m *Manager) ExecuteStream(ctx context.Context, providers []string, req cli
 			continuitySession.terminated = true
 			break
 		}
+		triedBefore := len(attemptedAuths)
 		roundAttempted := make(map[string]struct{})
 		roundOpts := withAttemptedAuthTracker(opts, roundAttempted)
 		continuitySession.setLastStreamContext(normalized, req.Model, opts)
 		continuitySession.setLastStreamProvider("")
-		result, errStream := m.executeStreamMixedOnce(streamCtx, normalized, req, roundOpts, maxRetryCredentials, &homeRetryLimit, attempt, defaultRequestRetry)
+		result, errStream := m.executeStreamMixedOnce(withRequestTriedAuths(streamCtx, attemptedAuths), normalized, req, roundOpts, maxRetryCredentials, &homeRetryLimit, attempt, defaultRequestRetry)
 		if len(roundAttempted) > 0 {
 			continuitySession.priorAttemptSeen = true
 			for authID := range roundAttempted {
@@ -941,6 +950,9 @@ func (m *Manager) ExecuteStream(ctx context.Context, providers []string, req cli
 		continuitySession.priorAttemptSeen = true
 		terminalRoundRejectedByScheduler = hasRoundEndedBySchedulerReject(errStream)
 		if !(m.HomeEnabled() && lastErr != nil && !upstreamAttempted && committedAntigravityCredentialID(ctx) != "" && !errors.Is(errStream, context.Canceled) && !errors.Is(errStream, context.DeadlineExceeded)) {
+			if lastErr != nil && len(attemptedAuths) == triedBefore {
+				break
+			}
 			lastErr = keepPreferredCandidateError(lastErr, errStream)
 		}
 		if upstreamAttempted && m.isCodexAttemptFailure(errStream, roundAttempted) {
@@ -1939,6 +1951,14 @@ func (m *Manager) executeMixedOnce(ctx context.Context, providers []string, req 
 	homeMode := m.HomeEnabled()
 	homeAuthCount := 1
 	tried := make(map[string]struct{})
+	// Credentials selected in earlier rounds of this client request are not
+	// selected again (fork retry guard); home mode keeps a per-round set
+	// because its dispatcher owns repeat detection.
+	if !homeMode {
+		for authID := range requestTriedAuthsFromContext(ctx) {
+			tried[authID] = struct{}{}
+		}
+	}
 	// Exclude incompatible credentials before scheduling. An API key must not
 	// consume a retry slot or receive a request containing a video.
 	if codexvideo.File(ctx) != nil {
@@ -2324,6 +2344,14 @@ func (m *Manager) executeCountMixedOnce(ctx context.Context, providers []string,
 	homeMode := m.HomeEnabled()
 	homeAuthCount := 1
 	tried := make(map[string]struct{})
+	// Credentials selected in earlier rounds of this client request are not
+	// selected again (fork retry guard); home mode keeps a per-round set
+	// because its dispatcher owns repeat detection.
+	if !homeMode {
+		for authID := range requestTriedAuthsFromContext(ctx) {
+			tried[authID] = struct{}{}
+		}
+	}
 	for authID := range requestRefusedAuthsFromContext(ctx) {
 		tried[authID] = struct{}{}
 	}
@@ -2684,6 +2712,14 @@ func (m *Manager) executeStreamMixedOnce(ctx context.Context, providers []string
 	homeMode := m.HomeEnabled()
 	homeAuthCount := 1
 	tried := make(map[string]struct{})
+	// Credentials selected in earlier rounds of this client request are not
+	// selected again (fork retry guard); home mode keeps a per-round set
+	// because its dispatcher owns repeat detection.
+	if !homeMode {
+		for authID := range requestTriedAuthsFromContext(ctx) {
+			tried[authID] = struct{}{}
+		}
+	}
 	homeExcludedAuthIDs := make(map[string]struct{})
 	for authID := range requestRefusedAuthsFromContext(ctx) {
 		tried[authID] = struct{}{}
@@ -3234,6 +3270,25 @@ func shouldExcludeHomeAuthAfterStreamError(ctx context.Context, _ *Auth, err err
 		return false
 	}
 	return true
+}
+
+type requestTriedAuthsKey struct{}
+
+// withRequestTriedAuths carries the credentials selected in earlier rounds of
+// one client request so a later round cannot select them again.
+func withRequestTriedAuths(ctx context.Context, tried map[string]struct{}) context.Context {
+	if len(tried) == 0 {
+		return ctx
+	}
+	return context.WithValue(ctx, requestTriedAuthsKey{}, tried)
+}
+
+func requestTriedAuthsFromContext(ctx context.Context) map[string]struct{} {
+	if ctx == nil {
+		return nil
+	}
+	tried, _ := ctx.Value(requestTriedAuthsKey{}).(map[string]struct{})
+	return tried
 }
 
 func withAttemptedAuthTracker(opts cliproxyexecutor.Options, attempted map[string]struct{}) cliproxyexecutor.Options {
