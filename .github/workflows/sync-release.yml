@@ -19,6 +19,9 @@ on:
   push:
     branches:
       - sync
+  # sync-upstream.yml dispatches this after it pushes with GITHUB_TOKEN (a
+  # GITHUB_TOKEN push does not trigger the `push` event above).
+  workflow_dispatch:
 
 permissions:
   contents: write

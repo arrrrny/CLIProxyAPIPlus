@@ -85,9 +85,10 @@ would be published as a release by `sync-release.yml`.
 | `sync-upstream.yml` | **Source of truth.** Daily upstream merge with the three rules above. |
 | `sync-release.yml` | Unrelated to upstream syncing — builds and publishes release artifacts on every push to `sync`. |
 
-Note that `sync-upstream.yml` pushes with the `CLIPROXY_SYNC` PAT rather than
-`GITHUB_TOKEN`: pushes authenticated with `GITHUB_TOKEN` do not trigger other
-workflows, and the push to `sync` must trigger `sync-release.yml`.
+`sync-upstream.yml` pushes with the workflow's own `GITHUB_TOKEN`
+(`contents: write`). Pushes authenticated with `GITHUB_TOKEN` do not trigger
+other workflows, so after a successful push the sync workflow dispatches
+`sync-release.yml` explicitly (`actions: write`); no long-lived PAT is needed.
 
 ## Agent instructions
 
