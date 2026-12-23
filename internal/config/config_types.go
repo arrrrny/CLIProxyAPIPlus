@@ -1503,6 +1503,14 @@ type OpenAICompatibility struct {
 
 	// RequestScopedErrors configures custom classification rules for upstream errors.
 	RequestScopedErrors []RequestScopedErrorRule `yaml:"request-scoped-errors,omitempty" json:"request-scoped-errors,omitempty"`
+	// ModelsPath is the provider-specific models-endpoint path appended to
+	// BaseURL when fetching live context windows. When empty, a per-provider
+	// default is inferred from Name.
+	ModelsPath string `yaml:"models-path,omitempty" json:"models-path,omitempty"`
+
+	// ParseStyle selects how the provider's /models response is parsed for
+	// context windows. "" defaults to "top-level".
+	ParseStyle string `yaml:"parse-style,omitempty" json:"parse-style,omitempty"`
 }
 
 // CompatibilityIdentity returns the fields used to select a provider group.
