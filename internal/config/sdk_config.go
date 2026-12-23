@@ -50,6 +50,9 @@ type SDKConfig struct {
 	// /api.json document, keyed by provider identifier.
 	PropagateInAPI map[string]bool `yaml:"propagate_in_api" json:"propagate_in_api"`
 
+	// ProxyEnabledByDefault controls whether the global proxy is enabled by default for all providers.
+	ProxyEnabledByDefault bool `yaml:"proxy-enabled-by-default" json:"proxy-enabled-by-default"`
+
 	// ProxyURL is the URL of an optional proxy server to use for outbound requests.
 	ProxyURL string `yaml:"proxy-url" json:"proxy-url"`
 
