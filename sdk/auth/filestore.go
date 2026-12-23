@@ -387,23 +387,10 @@ func (s *FileTokenStore) readAuthFiles(path, baseDir string) ([]*cliproxyauth.Au
 	if disabled {
 		status = cliproxyauth.StatusDisabled
 	}
-<<<<<<< HEAD
 	proxyURL := ""
 	if p, ok := metadata["proxy_url"].(string); ok {
 		proxyURL = strings.TrimSpace(p)
 	}
-||||||| fde40c5a0
-=======
-
-	// Calculate NextRefreshAfter from expires_at (20 minutes before expiry)
-	var nextRefreshAfter time.Time
-	if expiresAtStr, ok := metadata["expires_at"].(string); ok && expiresAtStr != "" {
-		if expiresAt, err := time.Parse(time.RFC3339, expiresAtStr); err == nil {
-			nextRefreshAfter = expiresAt.Add(-20 * time.Minute)
-		}
-	}
-
->>>>>>> sync
 	auth := &cliproxyauth.Auth{
 		ID:       id,
 		Provider: provider,
@@ -422,7 +409,7 @@ func (s *FileTokenStore) readAuthFiles(path, baseDir string) ([]*cliproxyauth.Au
 		CreatedAt:        info.ModTime(),
 		UpdatedAt:        info.ModTime(),
 		LastRefreshedAt:  time.Time{},
-		NextRefreshAfter: nextRefreshAfter,
+		NextRefreshAfter: time.Time{},
 	}
 	if kind := cliproxyauth.ResolveFileAuthKind(auth); kind != "" {
 		auth.Attributes[cliproxyauth.AttributeAuthKind] = kind

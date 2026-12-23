@@ -406,57 +406,7 @@ func (h *BaseAPIHandler) ForwardStream(c *gin.Context, flusher http.Flusher, can
 			cancel(c.Request.Context().Err())
 			return
 		case chunk, ok := <-data:
-<<<<<<< HEAD
 			if handleChunk(chunk, ok) {
-||||||| fde40c5a0
-			if !ok {
-				// Prefer surfacing a terminal error if one is pending.
-				if terminalErr == nil {
-					select {
-					case errMsg, ok := <-errs:
-						if ok && errMsg != nil {
-							terminalErr = errMsg
-						}
-					default:
-					}
-				}
-				if terminalErr != nil {
-					if opts.WriteTerminalError != nil {
-						opts.WriteTerminalError(terminalErr)
-					}
-					flusher.Flush()
-					cancel(terminalErr.Error)
-					return
-				}
-				if opts.WriteDone != nil {
-					opts.WriteDone()
-				}
-				flusher.Flush()
-				cancel(nil)
-=======
-			if !ok {
-				// Prefer surfacing a terminal error if one is pending.
-				select {
-				case errMsg, ok := <-errs:
-					if ok && errMsg != nil {
-						terminalErr = errMsg
-					}
-				default:
-				}
-				if terminalErr != nil {
-					if opts.WriteTerminalError != nil {
-						opts.WriteTerminalError(terminalErr)
-					}
-					flusher.Flush()
-					cancel(terminalErr.Error)
-					return
-				}
-				if opts.WriteDone != nil {
-					opts.WriteDone()
-				}
-				flusher.Flush()
-				cancel(nil)
->>>>>>> sync
 				return
 			}
 		case errMsg, ok := <-errs:

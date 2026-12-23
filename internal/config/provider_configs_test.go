@@ -3,7 +3,7 @@ package config
 import (
 	"testing"
 
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/registry"
+	"github.com/router-for-me/CLIProxyAPI/v8/internal/registry"
 )
 
 // U13 / A6: openai-compatibility blocks surface as dedicated provider configs,

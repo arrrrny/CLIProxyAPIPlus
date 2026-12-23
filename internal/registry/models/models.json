@@ -923,7 +923,6 @@
         "min": 1024,
         "max": 128000,
         "zero_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "low",
           "medium",
@@ -938,18 +937,6 @@
       "supportedOutputModalities": [
         "text"
       ]
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "max"
-        ]
-      }
-=======
-        "levels": ["low", "medium", "high"]
-      }
->>>>>>> sync
     },
     {
       "id": "claude-opus-4-6",
@@ -965,7 +952,6 @@
         "min": 1024,
         "max": 128000,
         "zero_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "low",
           "medium",
@@ -980,35 +966,6 @@
       "supportedOutputModalities": [
         "text"
       ]
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "max"
-        ]
-      }
-=======
-        "levels": ["low", "medium", "high", "max"]
-      }
-    },
-    {
-      "id": "claude-opus-4-7",
-      "object": "model",
-      "created": 1776297600,
-      "owned_by": "anthropic",
-      "type": "claude",
-      "display_name": "Claude Opus 4.7",
-      "description": "Premium model combining maximum intelligence with practical performance",
-      "context_length": 1000000,
-      "max_completion_tokens": 128000,
-      "thinking": {
-        "min": 1024,
-        "max": 128000,
-        "zero_allowed": true,
-        "levels": ["low", "medium", "high", "xhigh", "max"]
-      }
->>>>>>> sync
     },
     {
       "id": "claude-opus-4-7",
@@ -1626,7 +1583,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "low",
           "high"
@@ -1643,14 +1599,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "high"
-        ]
-=======
-        "levels": ["low", "high"]
->>>>>>> sync
       }
     },
     {
@@ -1675,7 +1623,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "low",
           "medium",
@@ -1693,15 +1640,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-=======
-        "levels": ["low", "medium", "high"]
->>>>>>> sync
       }
     },
     {
@@ -1726,7 +1664,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "high"
@@ -1780,14 +1717,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "high"]
->>>>>>> sync
       }
     },
     {
@@ -1812,7 +1741,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "low",
@@ -1831,16 +1759,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "low", "medium", "high"]
->>>>>>> sync
       }
     },
     {
@@ -1865,7 +1783,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "high"
@@ -1882,14 +1799,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "high"]
->>>>>>> sync
       }
     },
     {
@@ -1914,7 +1823,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "low",
           "high"
@@ -1930,14 +1838,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "high"
-        ]
-=======
-        "levels": ["low", "high"]
->>>>>>> sync
       }
     },
     {
@@ -1981,7 +1881,6 @@
       "native_capabilities": {
         "web_search": true
       }
-<<<<<<< HEAD
     },
     {
       "id": "gemini-3.5-flash-lite",
@@ -2163,42 +2062,6 @@
         "text",
         "video"
       ]
-||||||| fde40c5a0
-=======
-    },
-    {
-      "id": "gemini-4-argon",
-      "object": "model",
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 4 Argon",
-      "name": "models/gemini-4-argon",
-      "description": "Gemini 4 Argon",
-      "context_length": 1048576,
-      "max_completion_tokens": 1048576,
-      "thinking": {
-        "min": 128,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
->>>>>>> sync
     }
   ],
   "vertex": [
@@ -2367,7 +2230,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "low",
           "high"
@@ -2384,14 +2246,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "high"
-        ]
-=======
-        "levels": ["low", "high"]
->>>>>>> sync
       }
     },
     {
@@ -2416,7 +2270,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "low",
@@ -2435,16 +2288,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "low", "medium", "high"]
->>>>>>> sync
       }
     },
     {
@@ -2469,7 +2312,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "low",
           "medium",
@@ -2528,15 +2370,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-=======
-        "levels": ["low", "medium", "high"]
->>>>>>> sync
       }
     },
     {
@@ -2561,7 +2394,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "high"
@@ -2615,14 +2447,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "high"]
->>>>>>> sync
       }
     },
     {
@@ -2647,7 +2471,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "low",
@@ -2666,16 +2489,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "low", "medium", "high"]
->>>>>>> sync
       }
     },
     {
@@ -2700,7 +2513,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "low",
           "high"
@@ -2716,14 +2528,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "high"
-        ]
-=======
-        "levels": ["low", "high"]
->>>>>>> sync
       }
     },
     {
@@ -2736,7 +2540,6 @@
       "name": "models/imagen-4.0-generate-001",
       "version": "4.0",
       "description": "Imagen 4.0 image generation model",
-<<<<<<< HEAD
       "supportedGenerationMethods": [
         "predict"
       ],
@@ -2746,13 +2549,6 @@
       "supportedOutputModalities": [
         "image"
       ]
-||||||| fde40c5a0
-      "supportedGenerationMethods": [
-        "predict"
-      ]
-=======
-      "supportedGenerationMethods": ["predict"]
->>>>>>> sync
     },
     {
       "id": "imagen-4.0-ultra-generate-001",
@@ -2764,7 +2560,6 @@
       "name": "models/imagen-4.0-ultra-generate-001",
       "version": "4.0",
       "description": "Imagen 4.0 Ultra high-quality image generation model",
-<<<<<<< HEAD
       "supportedGenerationMethods": [
         "predict"
       ],
@@ -2774,13 +2569,6 @@
       "supportedOutputModalities": [
         "image"
       ]
-||||||| fde40c5a0
-      "supportedGenerationMethods": [
-        "predict"
-      ]
-=======
-      "supportedGenerationMethods": ["predict"]
->>>>>>> sync
     },
     {
       "id": "imagen-3.0-generate-002",
@@ -2792,7 +2580,6 @@
       "name": "models/imagen-3.0-generate-002",
       "version": "3.0",
       "description": "Imagen 3.0 image generation model",
-<<<<<<< HEAD
       "supportedGenerationMethods": [
         "predict"
       ],
@@ -2802,13 +2589,6 @@
       "supportedOutputModalities": [
         "image"
       ]
-||||||| fde40c5a0
-      "supportedGenerationMethods": [
-        "predict"
-      ]
-=======
-      "supportedGenerationMethods": ["predict"]
->>>>>>> sync
     },
     {
       "id": "imagen-3.0-fast-generate-001",
@@ -2820,7 +2600,6 @@
       "name": "models/imagen-3.0-fast-generate-001",
       "version": "3.0",
       "description": "Imagen 3.0 fast image generation model",
-<<<<<<< HEAD
       "supportedGenerationMethods": [
         "predict"
       ],
@@ -2830,13 +2609,6 @@
       "supportedOutputModalities": [
         "image"
       ]
-||||||| fde40c5a0
-      "supportedGenerationMethods": [
-        "predict"
-      ]
-=======
-      "supportedGenerationMethods": ["predict"]
->>>>>>> sync
     },
     {
       "id": "imagen-4.0-fast-generate-001",
@@ -2848,7 +2620,6 @@
       "name": "models/imagen-4.0-fast-generate-001",
       "version": "4.0",
       "description": "Imagen 4.0 fast image generation model",
-<<<<<<< HEAD
       "supportedGenerationMethods": [
         "predict"
       ],
@@ -2858,244 +2629,16 @@
       "supportedOutputModalities": [
         "image"
       ]
-||||||| fde40c5a0
-      "supportedGenerationMethods": [
-        "predict"
-      ]
-=======
-      "supportedGenerationMethods": ["predict"]
->>>>>>> sync
     },
     {
-      "id": "gemini-4-argon",
+      "id": "gemini-3.5-flash",
       "object": "model",
+      "created": 1779235200,
       "owned_by": "google",
       "type": "gemini",
-      "display_name": "Gemini 4 Argon",
-      "name": "gemini-4-argon",
-      "description": "Gemini 4 Argon",
-      "context_length": 1048576,
-      "max_completion_tokens": 1048576,
-      "thinking": {
-        "min": 128,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
-    },
-    {
-      "id": "gemini-4-carbon",
-      "object": "model",
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 4 Carbon",
-      "name": "gemini-4-carbon",
-      "description": "Gemini 4 Carbon",
-      "context_length": 1048576,
-      "max_completion_tokens": 1048576,
-      "thinking": {
-        "min": 128,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
-    },
-    {
-      "id": "gemini-4-hydrogen",
-      "object": "model",
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 4 Hydrogen",
-      "name": "gemini-4-hydrogen",
-      "description": "Gemini 4 Hydrogen",
-      "context_length": 1048576,
-      "max_completion_tokens": 1048576,
-      "thinking": {
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
-    }
-  ],
-  "gemini-cli": [
-    {
-      "id": "gemini-2.5-pro",
-      "object": "model",
-      "created": 1750118400,
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 2.5 Pro",
-      "name": "models/gemini-2.5-pro",
-      "version": "2.5",
-      "description": "Stable release (June 17th, 2025) of Gemini 2.5 Pro",
-      "inputTokenLimit": 1048576,
-      "outputTokenLimit": 65536,
-      "supportedGenerationMethods": [
-        "generateContent",
-        "countTokens",
-        "createCachedContent",
-        "batchGenerateContent"
-      ],
-      "thinking": {
-        "min": 128,
-        "max": 32768,
-        "dynamic_allowed": true
-      }
-    },
-    {
-      "id": "gemini-2.5-flash",
-      "object": "model",
-      "created": 1750118400,
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 2.5 Flash",
-      "name": "models/gemini-2.5-flash",
-      "version": "001",
-      "description": "Stable version of Gemini 2.5 Flash, our mid-size multimodal model that supports up to 1 million tokens, released in June of 2025.",
-      "inputTokenLimit": 1048576,
-      "outputTokenLimit": 65536,
-      "supportedGenerationMethods": [
-        "generateContent",
-        "countTokens",
-        "createCachedContent",
-        "batchGenerateContent"
-      ],
-      "thinking": {
-        "max": 24576,
-        "zero_allowed": true,
-        "dynamic_allowed": true
-      }
-    },
-    {
-      "id": "gemini-2.5-flash-lite",
-      "object": "model",
-      "created": 1753142400,
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 2.5 Flash Lite",
-      "name": "models/gemini-2.5-flash-lite",
-      "version": "2.5",
-      "description": "Our smallest and most cost effective model, built for at scale usage.",
-      "inputTokenLimit": 1048576,
-      "outputTokenLimit": 65536,
-      "supportedGenerationMethods": [
-        "generateContent",
-        "countTokens",
-        "createCachedContent",
-        "batchGenerateContent"
-      ],
-      "thinking": {
-        "max": 24576,
-        "zero_allowed": true,
-        "dynamic_allowed": true
-      }
-    },
-    {
-      "id": "gemini-3-pro-preview",
-      "object": "model",
-      "created": 1737158400,
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 3 Pro Preview",
-      "name": "models/gemini-3-pro-preview",
-      "version": "3.0",
-      "description": "Our most intelligent model with SOTA reasoning and multimodal understanding, and powerful agentic and vibe coding capabilities",
-      "inputTokenLimit": 1048576,
-      "outputTokenLimit": 65536,
-      "supportedGenerationMethods": [
-        "generateContent",
-        "countTokens",
-        "createCachedContent",
-        "batchGenerateContent"
-      ],
-      "thinking": {
-        "min": 128,
-        "max": 32768,
-        "dynamic_allowed": true,
-        "levels": ["low", "high"]
-      }
-    },
-    {
-      "id": "gemini-3.1-pro-preview",
-      "object": "model",
-      "created": 1771459200,
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 3.1 Pro Preview",
-      "name": "models/gemini-3.1-pro-preview",
-      "version": "3.1",
-      "description": "Gemini 3.1 Pro Preview",
-      "inputTokenLimit": 1048576,
-      "outputTokenLimit": 65536,
-      "supportedGenerationMethods": [
-        "generateContent",
-        "countTokens",
-        "createCachedContent",
-        "batchGenerateContent"
-      ],
-      "thinking": {
-        "min": 128,
-        "max": 32768,
-        "dynamic_allowed": true,
-        "levels": ["low", "medium", "high"]
-      }
-    },
-    {
-      "id": "gemini-3-flash-preview",
-      "object": "model",
-      "created": 1765929600,
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 3 Flash Preview",
-      "name": "models/gemini-3-flash-preview",
-      "version": "3.0",
+      "display_name": "Gemini 3.5 Flash",
+      "name": "models/gemini-3.5-flash",
+      "version": "3.5",
       "description": "Our most intelligent model built for speed, combining frontier intelligence with superior search and grounding.",
       "inputTokenLimit": 1048576,
       "outputTokenLimit": 65536,
@@ -3109,7 +2652,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "low",
@@ -3128,41 +2670,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "low", "medium", "high"]
-      }
-    },
-    {
-      "id": "gemini-3.1-flash-lite-preview",
-      "object": "model",
-      "created": 1776288000,
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 3.1 Flash Lite Preview",
-      "name": "models/gemini-3.1-flash-lite-preview",
-      "version": "3.1",
-      "description": "Our smallest and most cost effective model, built for at scale usage.",
-      "inputTokenLimit": 1048576,
-      "outputTokenLimit": 65536,
-      "supportedGenerationMethods": [
-        "generateContent",
-        "countTokens",
-        "createCachedContent",
-        "batchGenerateContent"
-      ],
-      "thinking": {
-        "min": 128,
-        "max": 32768,
-        "dynamic_allowed": true,
-        "levels": ["minimal", "low", "medium", "high"]
->>>>>>> sync
       }
     },
     {
@@ -3954,7 +3461,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "low",
@@ -3973,16 +3479,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "low", "medium", "high"]
->>>>>>> sync
       }
     },
     {
@@ -4203,178 +3699,10 @@
       "native_capabilities": {
         "web_search": true
       }
-<<<<<<< HEAD
-    },
-||||||| fde40c5a0
-    }
-  ],
-  "codex-free": [
-=======
     },
     {
-      "id": "gemini-4-argon",
-      "object": "model",
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 4 Argon",
-      "name": "models/gemini-4-argon",
-      "version": "3.0",
-      "description": "Gemini 4 Argon",
-      "context_length": 1048576,
-      "max_completion_tokens": 1048576,
-      "thinking": {
-        "min": 128,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
-    },
-    {
-      "id": "gemini-4-carbon",
-      "object": "model",
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 4 Carbon",
-      "name": "models/gemini-4-carbon",
-      "version": "3.0",
-      "description": "Gemini 4 Carbon",
-      "context_length": 1048576,
-      "max_completion_tokens": 1048576,
-      "thinking": {
-        "min": 128,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
-    },
-    {
-      "id": "gemini-4-hydrogen",
-      "object": "model",
-      "owned_by": "google",
-      "type": "gemini",
-      "display_name": "Gemini 4 Hydrogen",
-      "name": "models/gemini-4-hydrogen",
-      "version": "3.0",
-      "description": "Gemini 4 Hydrogen",
-      "context_length": 1048576,
-      "max_completion_tokens": 1048576,
-      "thinking": {
-        "min": 128,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
-    }
-  ],
-  "codex-free": [
->>>>>>> sync
-    {
-<<<<<<< HEAD
       "id": "gemini-3.5-flash-lite",
-||||||| fde40c5a0
-      "id": "gpt-5.4-mini",
-=======
-      "id": "gpt-5.2",
       "object": "model",
-      "created": 1765440000,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.2",
-      "version": "gpt-5.2",
-      "description": "Stable version of GPT 5.2",
-      "context_length": 400000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["none", "low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.3-codex",
-      "object": "model",
-      "created": 1770307200,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.3 Codex",
-      "version": "gpt-5.3",
-      "description": "Stable version of GPT 5.3 Codex, The best model for coding and agentic tasks across domains.",
-      "context_length": 400000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.4",
-      "object": "model",
-      "created": 1772668800,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4",
-      "version": "gpt-5.4",
-      "description": "Stable version of GPT 5.4",
-      "context_length": 1050000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.4-mini",
->>>>>>> sync
-      "object": "model",
-<<<<<<< HEAD
       "created": 1782864000,
       "owned_by": "google",
       "type": "gemini",
@@ -4390,31 +3718,7 @@
         "createCachedContent",
         "batchGenerateContent"
       ],
-||||||| fde40c5a0
-      "created": 1773705600,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4 Mini",
-      "version": "gpt-5.4-mini",
-      "description": "GPT-5.4 mini brings the strengths of GPT-5.4 to a faster, more efficient model designed for high-volume workloads.",
-      "context_length": 400000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": [
-        "tools"
-      ],
-=======
-      "created": 1773705600,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4 Mini",
-      "version": "gpt-5.4-mini",
-      "description": "GPT-5.4 mini brings the strengths of GPT-5.4 to a faster, more efficient model designed for high-volume workloads.",
-      "context_length": 400000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
->>>>>>> sync
       "thinking": {
-<<<<<<< HEAD
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
@@ -4615,48 +3919,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-=======
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.5",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.5",
-      "version": "gpt-5.5",
-      "description": "Frontier model for complex coding, research, and real-world work.",
-      "context_length": 272000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "codex-auto-review",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "Codex Auto Review",
-      "version": "Codex Auto Review",
-      "description": "Automatic approval review model for Codex.",
-      "context_length": 272000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
->>>>>>> sync
       }
     },
     {
@@ -4876,129 +4138,9 @@
       "created": 1797033600,
       "owned_by": "openai",
       "type": "openai",
-<<<<<<< HEAD
       "display_name": "GPT 6.3 Astra",
       "version": "gpt-6.3",
       "description": "GPT-6.3 Astra for complex coding and professional work.",
-||||||| fde40c5a0
-      "display_name": "GPT 5.4",
-      "version": "gpt-5.4",
-      "description": "Stable version of GPT 5.4",
-      "context_length": 1050000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": [
-        "tools"
-      ],
-      "thinking": {
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      }
-    },
-    {
-      "id": "gpt-5.4-mini",
-      "object": "model",
-      "created": 1773705600,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4 Mini",
-      "version": "gpt-5.4-mini",
-      "description": "GPT-5.4 mini brings the strengths of GPT-5.4 to a faster, more efficient model designed for high-volume workloads.",
-      "context_length": 400000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": [
-        "tools"
-      ],
-      "thinking": {
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      }
-    },
-    {
-      "id": "gpt-5.5",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.5",
-      "version": "gpt-5.5",
-      "description": "Frontier model for complex coding, research, and real-world work.",
-=======
-      "display_name": "GPT 5.4",
-      "version": "gpt-5.4",
-      "description": "Stable version of GPT 5.4",
-      "context_length": 1050000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.4-mini",
-      "object": "model",
-      "created": 1773705600,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4 Mini",
-      "version": "gpt-5.4-mini",
-      "description": "GPT-5.4 mini brings the strengths of GPT-5.4 to a faster, more efficient model designed for high-volume workloads.",
-      "context_length": 400000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.5",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.5",
-      "version": "gpt-5.5",
-      "description": "Frontier model for complex coding, research, and real-world work.",
-      "context_length": 272000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "codex-auto-review",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "Codex Auto Review",
-      "version": "Codex Auto Review",
-      "description": "Automatic approval review model for Codex.",
-      "context_length": 272000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.5",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.5",
-      "version": "gpt-5.5",
-      "description": "Frontier model for complex coding, research, and real-world work.",
->>>>>>> sync
       "context_length": 272000,
       "max_completion_tokens": 128000,
       "supported_parameters": [
@@ -5483,168 +4625,9 @@
       "created": 1797033600,
       "owned_by": "openai",
       "type": "openai",
-<<<<<<< HEAD
       "display_name": "GPT 6.3 Astra",
       "version": "gpt-6.3",
       "description": "GPT-6.3 Astra for complex coding and professional work.",
-||||||| fde40c5a0
-      "display_name": "GPT 5.3 Codex Spark",
-      "version": "gpt-5.3",
-      "description": "Ultra-fast coding model.",
-      "context_length": 128000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": [
-        "tools"
-      ],
-      "thinking": {
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      }
-    },
-    {
-      "id": "gpt-5.4",
-      "object": "model",
-      "created": 1772668800,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4",
-      "version": "gpt-5.4",
-      "description": "Stable version of GPT 5.4",
-      "context_length": 1050000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": [
-        "tools"
-      ],
-      "thinking": {
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      }
-    },
-    {
-      "id": "gpt-5.4-mini",
-      "object": "model",
-      "created": 1773705600,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4 Mini",
-      "version": "gpt-5.4-mini",
-      "description": "GPT-5.4 mini brings the strengths of GPT-5.4 to a faster, more efficient model designed for high-volume workloads.",
-      "context_length": 400000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": [
-        "tools"
-      ],
-      "thinking": {
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      }
-    },
-    {
-      "id": "gpt-5.5",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.5",
-      "version": "gpt-5.5",
-      "description": "Frontier model for complex coding, research, and real-world work.",
-=======
-      "display_name": "GPT 5.3 Codex Spark",
-      "version": "gpt-5.3",
-      "description": "Ultra-fast coding model.",
-      "context_length": 128000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.4",
-      "object": "model",
-      "created": 1772668800,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4",
-      "version": "gpt-5.4",
-      "description": "Stable version of GPT 5.4",
-      "context_length": 1050000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.4-mini",
-      "object": "model",
-      "created": 1773705600,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4 Mini",
-      "version": "gpt-5.4-mini",
-      "description": "GPT-5.4 mini brings the strengths of GPT-5.4 to a faster, more efficient model designed for high-volume workloads.",
-      "context_length": 400000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.5",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.5",
-      "version": "gpt-5.5",
-      "description": "Frontier model for complex coding, research, and real-world work.",
-      "context_length": 272000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "codex-auto-review",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "Codex Auto Review",
-      "version": "Codex Auto Review",
-      "description": "Automatic approval review model for Codex.",
-      "context_length": 272000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.5",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.5",
-      "version": "gpt-5.5",
-      "description": "Frontier model for complex coding, research, and real-world work.",
->>>>>>> sync
       "context_length": 272000,
       "max_completion_tokens": 128000,
       "supported_parameters": [
@@ -6129,141 +5112,15 @@
       "created": 1797033600,
       "owned_by": "openai",
       "type": "openai",
-<<<<<<< HEAD
       "display_name": "GPT 6.3 Astra",
       "version": "gpt-6.3",
       "description": "GPT-6.3 Astra for complex coding and professional work.",
-||||||| fde40c5a0
-      "display_name": "GPT 5.3 Codex Spark",
-      "version": "gpt-5.3",
-      "description": "Ultra-fast coding model.",
-      "context_length": 128000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": [
-        "tools"
-      ],
-      "thinking": {
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      }
-    },
-    {
-      "id": "gpt-5.4",
-      "object": "model",
-      "created": 1772668800,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4",
-      "version": "gpt-5.4",
-      "description": "Stable version of GPT 5.4",
-      "context_length": 1050000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": [
-        "tools"
-      ],
-      "thinking": {
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      }
-    },
-    {
-      "id": "gpt-5.4-mini",
-      "object": "model",
-      "created": 1773705600,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4 Mini",
-      "version": "gpt-5.4-mini",
-      "description": "GPT-5.4 mini brings the strengths of GPT-5.4 to a faster, more efficient model designed for high-volume workloads.",
-      "context_length": 400000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": [
-        "tools"
-      ],
-      "thinking": {
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      }
-    },
-    {
-      "id": "gpt-5.5",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.5",
-      "version": "gpt-5.5",
-      "description": "Frontier model for complex coding, research, and real-world work.",
-=======
-      "display_name": "GPT 5.3 Codex Spark",
-      "version": "gpt-5.3",
-      "description": "Ultra-fast coding model.",
-      "context_length": 128000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.4",
-      "object": "model",
-      "created": 1772668800,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4",
-      "version": "gpt-5.4",
-      "description": "Stable version of GPT 5.4",
-      "context_length": 1050000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.4-mini",
-      "object": "model",
-      "created": 1773705600,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.4 Mini",
-      "version": "gpt-5.4-mini",
-      "description": "GPT-5.4 mini brings the strengths of GPT-5.4 to a faster, more efficient model designed for high-volume workloads.",
-      "context_length": 400000,
-      "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
-      "thinking": {
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
-    },
-    {
-      "id": "gpt-5.5",
-      "object": "model",
-      "created": 1776902400,
-      "owned_by": "openai",
-      "type": "openai",
-      "display_name": "GPT 5.5",
-      "version": "gpt-5.5",
-      "description": "Frontier model for complex coding, research, and real-world work.",
->>>>>>> sync
       "context_length": 272000,
       "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
+      "supported_parameters": [
+        "tools"
+      ],
       "thinking": {
-<<<<<<< HEAD
         "levels": [
           "low",
           "medium",
@@ -6288,18 +5145,6 @@
         "web_search": true
       },
       "support_configuration_update": true
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      }
-=======
-        "levels": ["low", "medium", "high", "xhigh"]
-      }
->>>>>>> sync
     },
     {
       "id": "gpt-6.2-astra",
@@ -6724,9 +5569,10 @@
       "description": "Automatic approval review model for Codex.",
       "context_length": 272000,
       "max_completion_tokens": 128000,
-      "supported_parameters": ["tools"],
+      "supported_parameters": [
+        "tools"
+      ],
       "thinking": {
-<<<<<<< HEAD
         "levels": [
           "low",
           "medium",
@@ -6743,16 +5589,6 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-=======
-        "levels": ["low", "medium", "high", "xhigh"]
->>>>>>> sync
       }
     }
   ],
@@ -7089,7 +5925,6 @@
         "text"
       ]
     },
-
     {
       "id": "claude-sonnet-4-6",
       "object": "model",
@@ -7378,7 +6213,6 @@
         "web_search": true
       }
     },
-
     {
       "id": "gemini-3-flash",
       "object": "model",
@@ -7394,7 +6228,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "low",
@@ -7413,64 +6246,8 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
       }
     },
-    {
-      "id": "gemini-3-flash-agent",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.5 Flash (High)",
-      "name": "gemini-3-flash-agent",
-      "description": "Gemini 3.5 Flash (High)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 128,
-        "max": 32768,
-        "dynamic_allowed": true,
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "low", "medium", "high"]
-      }
-    },
-
-    {
-      "id": "gemini-3-flash-agent",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.5 Flash (High)",
-      "name": "gemini-3-flash-agent",
-      "description": "Gemini 3.5 Flash (High)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 128,
-        "max": 32768,
-        "dynamic_allowed": true,
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
->>>>>>> sync
-      }
-    },
-
     {
       "id": "gemini-3.1-flash-image",
       "object": "model",
@@ -7484,7 +6261,6 @@
         "min": 128,
         "max": 32768,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "high"
@@ -7500,95 +6276,8 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "high"
-        ]
       }
     },
-    {
-      "id": "gemini-pro-agent",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.1 Pro (High)",
-      "name": "gemini-pro-agent",
-      "description": "Gemini 3.1 Pro (High)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65535,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-      }
-    },
-    {
-      "id": "gemini-3.1-pro-low",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.1 Pro (Low)",
-      "name": "gemini-3.1-pro-low",
-      "description": "Gemini 3.1 Pro (Low)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65535,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "high"]
-      }
-    },
-
-    {
-      "id": "gemini-pro-agent",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.1 Pro (High)",
-      "name": "gemini-pro-agent",
-      "description": "Gemini 3.1 Pro (High)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65535,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["low", "medium", "high"]
-      }
-    },
-
-    {
-      "id": "gemini-3.1-pro-low",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.1 Pro (Low)",
-      "name": "gemini-3.1-pro-low",
-      "description": "Gemini 3.1 Pro (Low)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65535,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["low", "medium", "high"]
->>>>>>> sync
-      }
-    },
-
     {
       "id": "gpt-oss-120b-medium",
       "object": "model",
@@ -7606,7 +6295,6 @@
         "text"
       ]
     },
-
     {
       "id": "gemini-3.1-flash-lite",
       "object": "model",
@@ -7623,7 +6311,6 @@
         "max": 65535,
         "zero_allowed": true,
         "dynamic_allowed": true,
-<<<<<<< HEAD
         "levels": [
           "minimal",
           "low",
@@ -7642,81 +6329,17 @@
       ],
       "native_capabilities": {
         "web_search": true
-||||||| fde40c5a0
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
-=======
-        "levels": ["minimal", "low", "medium", "high"]
->>>>>>> sync
       }
     },
-
     {
       "id": "gemini-3.5-flash-lite",
       "object": "model",
       "owned_by": "antigravity",
       "type": "antigravity",
-<<<<<<< HEAD
       "supports_web_search": true,
       "display_name": "Gemini 3.5 Flash Lite",
       "name": "gemini-3.5-flash-lite",
       "description": "Gemini 3.5 Flash Lite",
-||||||| fde40c5a0
-      "display_name": "Gemini 3.5 Flash (Medium)",
-      "name": "gemini-3.5-flash-low",
-      "description": "Gemini 3.5 Flash (Medium)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65535,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-      }
-    },
-    {
-      "id": "gemini-3.5-flash-extra-low",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.5 Flash (Low)",
-      "name": "gemini-3.5-flash-extra-low",
-      "description": "Gemini 3.5 Flash (Low)",
-=======
-      "display_name": "Gemini 3.5 Flash (Medium)",
-      "name": "gemini-3.5-flash-low",
-      "description": "Gemini 3.5 Flash (Medium)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65535,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-      }
-    },
-
-    {
-      "id": "gemini-3.5-flash-extra-low",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.5 Flash (Low)",
-      "name": "gemini-3.5-flash-extra-low",
-      "description": "Gemini 3.5 Flash (Low)",
->>>>>>> sync
       "context_length": 1048576,
       "max_completion_tokens": 65535,
       "thinking": {
@@ -7743,39 +6366,6 @@
         "web_search": true
       }
     },
-
-    {
-      "id": "gemini-3.5-flash-lite",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.5 Flash Lite",
-      "name": "gemini-3.5-flash-lite",
-      "description": "Gemini 3.5 Flash Lite",
-      "context_length": 1048576,
-      "max_completion_tokens": 65535,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ]
-    },
-
     {
       "id": "gemini-3.6-flash-high",
       "object": "model",
@@ -7806,388 +6396,6 @@
       "supportedOutputModalities": [
         "text"
       ]
-    },
-
-    {
-      "id": "gemini-3.6-flash-low",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.6 Flash (Low)",
-      "name": "gemini-3.6-flash-low",
-      "description": "Gemini 3.6 Flash (Low)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["minimal", "low", "medium", "high"]
-      },
-      "supportedInputModalities": ["text", "image", "audio", "video"],
-      "supportedOutputModalities": ["text"]
-    },
-
-    {
-      "id": "gemini-3.6-flash-medium",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.6 Flash (Medium)",
-      "name": "gemini-3.6-flash-medium",
-      "description": "Gemini 3.6 Flash (Medium)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["minimal", "low", "medium", "high"]
-      },
-      "supportedInputModalities": ["text", "image", "audio", "video"],
-      "supportedOutputModalities": ["text"]
-    },
-
-    {
-      "id": "gemini-3.6-flash-tiered",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.6 Flash (Tiered)",
-      "name": "gemini-3.6-flash-tiered",
-      "description": "Gemini 3.6 Flash (Tiered)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["minimal", "low", "medium", "high"]
-      },
-      "supportedInputModalities": ["text", "image", "audio", "video"],
-      "supportedOutputModalities": ["text"]
-    },
-
-    {
-      "id": "gemini-3.7-flash-high",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.7 Flash",
-      "name": "gemini-3.7-flash-high",
-      "description": "Gemini 3.7 Flash (High)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ]
-    },
-
-    {
-      "id": "gemini-3.7-flash-low",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.7 Flash (Low)",
-      "name": "gemini-3.7-flash-low",
-      "description": "Gemini 3.7 Flash (Low)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["minimal", "low", "medium", "high"]
-      },
-      "supportedInputModalities": ["text", "image", "audio", "video"],
-      "supportedOutputModalities": ["text"]
-    },
-
-    {
-      "id": "gemini-3.7-flash-medium",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.7 Flash (Medium)",
-      "name": "gemini-3.7-flash-medium",
-      "description": "Gemini 3.7 Flash (Medium)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["minimal", "low", "medium", "high"]
-      },
-      "supportedInputModalities": ["text", "image", "audio", "video"],
-      "supportedOutputModalities": ["text"]
-    },
-
-    {
-      "id": "gemini-3.7-flash-tiered",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.7 Flash (Tiered)",
-      "name": "gemini-3.7-flash-tiered",
-      "description": "Gemini 3.7 Flash (Tiered)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["minimal", "low", "medium", "high"]
-      },
-      "supportedInputModalities": ["text", "image", "audio", "video"],
-      "supportedOutputModalities": ["text"]
-    },
-
-    {
-      "id": "gemini-3.8-flash-high",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.8 Flash",
-      "name": "gemini-3.8-flash-high",
-      "description": "Gemini 3.8 Flash (High)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "minimal",
-          "low",
-          "medium",
-          "high"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ]
-    },
-
-    {
-      "id": "gemini-3.8-flash-low",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.8 Flash (Low)",
-      "name": "gemini-3.8-flash-low",
-      "description": "Gemini 3.8 Flash (Low)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["minimal", "low", "medium", "high"]
-      },
-      "supportedInputModalities": ["text", "image", "audio", "video"],
-      "supportedOutputModalities": ["text"]
-    },
-
-    {
-      "id": "gemini-3.8-flash-medium",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.8 Flash (Medium)",
-      "name": "gemini-3.8-flash-medium",
-      "description": "Gemini 3.8 Flash (Medium)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["minimal", "low", "medium", "high"]
-      },
-      "supportedInputModalities": ["text", "image", "audio", "video"],
-      "supportedOutputModalities": ["text"]
-    },
-
-    {
-      "id": "gemini-3.8-flash-tiered",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "display_name": "Gemini 3.8 Flash (Tiered)",
-      "name": "gemini-3.8-flash-tiered",
-      "description": "Gemini 3.8 Flash (Tiered)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": ["minimal", "low", "medium", "high"]
-      },
-      "supportedInputModalities": ["text", "image", "audio", "video"],
-      "supportedOutputModalities": ["text"]
-    },
-    {
-      "id": "gemini-4-hydrogen-sonar",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "supports_web_search": true,
-      "display_name": "Gemini 4 Hydrogen (Sonar)",
-      "name": "gemini-4-hydrogen-sonar",
-      "description": "Gemini 4 Hydrogen (Sonar)",
-      "context_length": 1048576,
-      "max_completion_tokens": 65536,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
-    },
-    {
-      "id": "gemini-4-argon-high",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "supports_web_search": true,
-      "display_name": "Gemini 4 Argon",
-      "name": "gemini-4-argon-high",
-      "description": "Gemini 4 Argon (High)",
-      "context_length": 1048576,
-      "max_completion_tokens": 1048576,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
-    },
-    {
-      "id": "gemini-4-carbon-high",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "supports_web_search": true,
-      "display_name": "Gemini 4 Carbon",
-      "name": "gemini-4-carbon-high",
-      "description": "Gemini 4 Carbon (High)",
-      "context_length": 1048576,
-      "max_completion_tokens": 1048576,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
-    },
-    {
-      "id": "gemini-4-hydrogen-xhigh",
-      "object": "model",
-      "owned_by": "antigravity",
-      "type": "antigravity",
-      "supports_web_search": true,
-      "display_name": "Gemini 4 Hydrogen",
-      "name": "gemini-4-hydrogen-xhigh",
-      "description": "Gemini 4 Hydrogen (XHigh)",
-      "context_length": 1048576,
-      "max_completion_tokens": 1048576,
-      "thinking": {
-        "min": 1,
-        "max": 65535,
-        "dynamic_allowed": true,
-        "levels": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ]
-      },
-      "supportedInputModalities": [
-        "text",
-        "image",
-        "audio",
-        "video"
-      ],
-      "supportedOutputModalities": [
-        "text"
-      ],
-      "native_capabilities": {
-        "web_search": true
-      }
     }
   ],
   "xai": [

@@ -825,18 +825,10 @@ func canonicalModelKey(model string) string {
 	return modelName
 }
 
-<<<<<<< HEAD
 func canonicalModelLookupKey(model string) string {
 	return strings.ToLower(canonicalModelKey(model))
 }
 
-func sameCanonicalModelKey(left, right string) bool {
-	leftKey := canonicalModelLookupKey(left)
-	if leftKey == "" {
-||||||| fde40c5a0
-func authWebsocketsEnabled(auth *Auth) bool {
-	if auth == nil {
-=======
 // authExcludedForModel reports whether the credential is excluded for the requested
 // model. The management API writes the "*" sentinel when a config-declared API key is
 // disabled; any other pattern matches the requested model exactly. Only the "*" sentinel
@@ -865,9 +857,9 @@ func authExcludedForModel(auth *Auth, model string) bool {
 	return false
 }
 
-func authWebsocketsEnabled(auth *Auth) bool {
-	if auth == nil {
->>>>>>> sync
+func sameCanonicalModelKey(left, right string) bool {
+	leftKey := canonicalModelLookupKey(left)
+	if leftKey == "" {
 		return false
 	}
 	return leftKey == canonicalModelLookupKey(right)
@@ -1261,7 +1253,9 @@ func isAuthBlockedForModelWithOptions(ctx context.Context, auth *Auth, model str
 	if auth.Disabled || auth.Status == StatusDisabled {
 		return true, blockReasonDisabled, time.Time{}
 	}
-<<<<<<< HEAD
+	if authExcludedForModel(auth, model) {
+		return true, blockReasonDisabled, time.Time{}
+	}
 	if codexRefreshMissingAccessForRequest(ctx, auth, clientHeaders...) {
 		return true, blockReasonOther, time.Time{}
 	}
@@ -1283,26 +1277,6 @@ func isAuthBlockedForModelWithOptions(ctx context.Context, auth *Auth, model str
 			for stateModel, state := range auth.ModelStates {
 				if state == nil || modelStateLookupKey(auth, stateModel) != modelKey {
 					continue
-||||||| fde40c5a0
-	if model != "" {
-		if len(auth.ModelStates) > 0 {
-			state, ok := auth.ModelStates[model]
-			if (!ok || state == nil) && model != "" {
-				baseModel := canonicalModelKey(model)
-				if baseModel != "" && baseModel != model {
-					state, ok = auth.ModelStates[baseModel]
-=======
-	if authExcludedForModel(auth, model) {
-		return true, blockReasonDisabled, time.Time{}
-	}
-	if model != "" {
-		if len(auth.ModelStates) > 0 {
-			state, ok := auth.ModelStates[model]
-			if (!ok || state == nil) && model != "" {
-				baseModel := canonicalModelKey(model)
-				if baseModel != "" && baseModel != model {
-					state, ok = auth.ModelStates[baseModel]
->>>>>>> sync
 				}
 				if state.Status == StatusDisabled {
 					return true, blockReasonDisabled, time.Time{}

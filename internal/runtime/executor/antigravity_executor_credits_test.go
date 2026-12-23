@@ -228,7 +228,7 @@ func TestClassifyAntigravity429(t *testing.T) {
 		if got := classifyAntigravity429(body); got != antigravity429RateLimited {
 			t.Fatalf("classifyAntigravity429() = %q, want %q", got, antigravity429RateLimited)
 		}
-		decision := decideAntigravity429(body, nil)
+		decision := decideAntigravity429(body)
 		if decision.kind != antigravity429DecisionInstantRetrySameAuth {
 			t.Fatalf("decideAntigravity429().kind = %q, want %q", decision.kind, antigravity429DecisionInstantRetrySameAuth)
 		}
@@ -304,16 +304,7 @@ func TestParseRetryDelay_HumanReadableDuration(t *testing.T) {
 	}
 }
 
-<<<<<<< HEAD
 func TestAntigravityExecute_DoesNotUseRequestRetryForInternalRetries(t *testing.T) {
-||||||| fde40c5a0
-func TestAntigravityExecute_RetriesTransient429ResourceExhausted(t *testing.T) {
-=======
-// TestAntigravityExecuteStream_Transient429IssuesSingleRequest pins the executor
-// to exactly one upstream request per invocation: a transient 429 must be
-// reported to the conductor instead of being retried inside the executor.
-func TestAntigravityExecuteStream_Transient429IssuesSingleRequest(t *testing.T) {
->>>>>>> sync
 	resetAntigravityCreditsRetryState()
 	t.Cleanup(resetAntigravityCreditsRetryState)
 
@@ -338,98 +329,20 @@ func TestAntigravityExecuteStream_Transient429IssuesSingleRequest(t *testing.T) 
 		},
 	}
 
-	_, err := exec.ExecuteStream(context.Background(), auth, cliproxyexecutor.Request{
+	resp, err := exec.Execute(context.Background(), auth, cliproxyexecutor.Request{
 		Model:   "claude-sonnet-4-6",
 		Payload: []byte(`{"request":{"contents":[{"role":"user","parts":[{"text":"hi"}]}]}}`),
 	}, cliproxyexecutor.Options{
 		SourceFormat: sdktranslator.FormatAntigravity,
 	})
-<<<<<<< HEAD
 	if err == nil {
 		t.Fatalf("Execute() error = nil, want upstream 429")
-||||||| fde40c5a0
-	if err != nil {
-		t.Fatalf("Execute() error = %v", err)
-=======
-	if err == nil {
-		t.Fatal("ExecuteStream() error = nil, want 429")
->>>>>>> sync
 	}
-<<<<<<< HEAD
 	if len(resp.Payload) != 0 {
 		t.Fatalf("Execute() returned payload %q, want empty payload", resp.Payload)
-||||||| fde40c5a0
-	if len(resp.Payload) == 0 {
-		t.Fatal("Execute() returned empty payload")
-=======
-	statusErr, ok := err.(interface{ StatusCode() int })
-	if !ok {
-		t.Fatalf("ExecuteStream() error type = %T, want status error", err)
->>>>>>> sync
 	}
-<<<<<<< HEAD
 	if requestCount != 1 {
 		t.Fatalf("request count = %d, want 1", requestCount)
-||||||| fde40c5a0
-	if requestCount != 2 {
-		t.Fatalf("request count = %d, want 2", requestCount)
-=======
-	if got := statusErr.StatusCode(); got != http.StatusTooManyRequests {
-		t.Fatalf("ExecuteStream() status = %d, want %d", got, http.StatusTooManyRequests)
-	}
-	if requestCount != 1 {
-		t.Fatalf("upstream request count = %d, want 1", requestCount)
-	}
-}
-
-// TestAntigravityExecute_SingleRequestOnPrimaryEndpoint ensures the executor
-// does not silently move a request to a second Antigravity endpoint: without a
-// per-credential base_url override exactly one request must go to the primary
-// (daily) endpoint.
-func TestAntigravityExecute_SingleRequestOnPrimaryEndpoint(t *testing.T) {
-	resetAntigravityCreditsRetryState()
-	t.Cleanup(resetAntigravityCreditsRetryState)
-
-	var requestURLs []string
-	// ProxyEnabledByDefault with no proxy URL configured leaves the transport to
-	// the injected context RoundTripper, which records the upstream requests
-	// while the default (primary) base URL is in effect.
-	exec := NewAntigravityExecutor(&config.Config{
-		RequestRetry: 1,
-		SDKConfig:    config.SDKConfig{ProxyEnabledByDefault: true},
-	})
-	auth := &cliproxyauth.Auth{
-		ID: "auth-primary-endpoint",
-		Metadata: map[string]any{
-			"access_token": "token",
-			"project_id":   "project-1",
-			"expired":      time.Now().Add(1 * time.Hour).Format(time.RFC3339),
-		},
-	}
-	ctx := context.WithValue(context.Background(), "cliproxy.roundtripper", roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-		requestURLs = append(requestURLs, req.URL.String())
-		return &http.Response{
-			StatusCode: http.StatusTooManyRequests,
-			Header:     make(http.Header),
-			Body:       io.NopCloser(strings.NewReader(`{"error":{"code":429,"message":"Resource has been exhausted (e.g. check quota).","status":"RESOURCE_EXHAUSTED"}}`)),
-		}, nil
-	}))
-
-	_, err := exec.Execute(ctx, auth, cliproxyexecutor.Request{
-		Model:   "claude-sonnet-4-6",
-		Payload: []byte(`{"request":{"contents":[{"role":"user","parts":[{"text":"hi"}]}]}}`),
-	}, cliproxyexecutor.Options{
-		SourceFormat: sdktranslator.FormatAntigravity,
-	})
-	if err == nil {
-		t.Fatal("Execute() error = nil, want 429")
-	}
-	if len(requestURLs) != 1 {
-		t.Fatalf("upstream request urls = %v, want exactly one request", requestURLs)
-	}
-	if !strings.HasPrefix(requestURLs[0], antigravityBaseURLDaily) {
-		t.Fatalf("upstream request url = %q, want primary endpoint %s", requestURLs[0], antigravityBaseURLDaily)
->>>>>>> sync
 	}
 }
 
@@ -748,6 +661,7 @@ func (f roundTripperFunc) RoundTrip(req *http.Request) (*http.Response, error) {
 }
 
 func TestEnsureAccessToken_WarmTokenLoadsCreditsHint(t *testing.T) {
+	resetAntigravityCreditsRetryState()
 	t.Cleanup(resetAntigravityCreditsRetryState)
 
 	exec := NewAntigravityExecutor(&config.Config{
@@ -762,17 +676,8 @@ func TestEnsureAccessToken_WarmTokenLoadsCreditsHint(t *testing.T) {
 	}
 	refreshDone := make(chan struct{})
 	ctx := context.WithValue(context.Background(), "cliproxy.roundtripper", roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-<<<<<<< HEAD
 		if req.URL.String() != "https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist" {
 			t.Fatalf("unexpected request url %s", req.URL.String())
-||||||| fde40c5a0
-		if req.URL.String() != "https://cloudcode-pa.googleapis.com/v1internal:loadCodeAssist" {
-			t.Fatalf("unexpected request url %s", req.URL.String())
-=======
-		u := req.URL.String()
-		if u != "https://cloudcode-pa.googleapis.com/v1internal:loadCodeAssist" && u != "https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist" {
-			t.Fatalf("unexpected request url %s", u)
->>>>>>> sync
 		}
 		return &http.Response{
 			StatusCode: http.StatusOK,
@@ -1072,17 +977,8 @@ func TestUpdateAntigravityCreditsBalance_LoadCodeAssistUserAgent(t *testing.T) {
 		Attributes: map[string]string{"user_agent": configuredUserAgent},
 	}
 	ctx := context.WithValue(context.Background(), "cliproxy.roundtripper", roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-<<<<<<< HEAD
 		if req.URL.String() != "https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist" {
 			t.Fatalf("unexpected request url %s", req.URL.String())
-||||||| fde40c5a0
-		if req.URL.String() != "https://cloudcode-pa.googleapis.com/v1internal:loadCodeAssist" {
-			t.Fatalf("unexpected request url %s", req.URL.String())
-=======
-		u := req.URL.String()
-		if u != "https://cloudcode-pa.googleapis.com/v1internal:loadCodeAssist" && u != "https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist" {
-			t.Fatalf("unexpected request url %s", u)
->>>>>>> sync
 		}
 		if got := req.Header.Get("User-Agent"); got != loadCodeAssistUserAgent {
 			t.Fatalf("User-Agent = %q, want %q", got, loadCodeAssistUserAgent)

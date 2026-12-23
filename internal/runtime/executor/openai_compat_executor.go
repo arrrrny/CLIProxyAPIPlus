@@ -16,7 +16,6 @@ import (
 	"strings"
 	"time"
 
-<<<<<<< HEAD
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
 	"github.com/google/uuid"
@@ -29,24 +28,6 @@ import (
 	cliproxyauth "github.com/router-for-me/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	cliproxyexecutor "github.com/router-for-me/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdktranslator "github.com/router-for-me/CLIProxyAPI/v8/sdk/translator"
-||||||| fde40c5a0
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/config"
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/runtime/executor/helps"
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/thinking"
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/util"
-	cliproxyauth "github.com/router-for-me/CLIProxyAPI/v7/sdk/cliproxy/auth"
-	cliproxyexecutor "github.com/router-for-me/CLIProxyAPI/v7/sdk/cliproxy/executor"
-	sdktranslator "github.com/router-for-me/CLIProxyAPI/v7/sdk/translator"
-=======
-	"github.com/google/uuid"
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/config"
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/runtime/executor/helps"
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/thinking"
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/util"
-	cliproxyauth "github.com/router-for-me/CLIProxyAPI/v7/sdk/cliproxy/auth"
-	cliproxyexecutor "github.com/router-for-me/CLIProxyAPI/v7/sdk/cliproxy/executor"
-	sdktranslator "github.com/router-for-me/CLIProxyAPI/v7/sdk/translator"
->>>>>>> sync
 	log "github.com/sirupsen/logrus"
 )
 
@@ -102,62 +83,7 @@ func (e *OpenAICompatExecutor) PrepareRequest(req *http.Request, auth *cliproxya
 		attrs = auth.Attributes
 	}
 	util.ApplyCustomHeadersFromAttrs(req, attrs)
-	// Add x-opencode-session header for opencode/opencode-go providers
-	e.addOpencodeSessionHeader(req, nil, auth)
 	return nil
-}
-
-// addOpencodeSessionHeader adds the x-opencode-session header for opencode/opencode-go providers.
-// The session ID is extracted from the incoming request headers (opts.Headers) if available.
-// The provider is identified by the base_url attribute, not the executor name.
-func (e *OpenAICompatExecutor) addOpencodeSessionHeader(req *http.Request, opts *cliproxyexecutor.Options, auth *cliproxyauth.Auth) {
-	if !isOpenCodeProvider(e.provider, auth) {
-		return
-	}
-	var sessionID string
-	if opts != nil && opts.Headers != nil {
-		sessionID = helperHeaderValueCaseInsensitive(opts.Headers, "x-opencode-session")
-	}
-	if sessionID == "" && req != nil {
-		sessionID = helperHeaderValueCaseInsensitive(req.Header, "x-opencode-session")
-	}
-	if sessionID == "" {
-		sessionID = uuid.NewString()
-	}
-	if sessionID != "" {
-		req.Header.Set("x-opencode-session", sessionID)
-	}
-}
-
-// isOpenCodeProvider reports whether the given provider targets an OpenCode upstream.
-// It checks both the executor name (legacy "opencode"/"opencode-go") and the
-// base_url attribute on the auth credential for an opencode.ai domain.
-func isOpenCodeProvider(provider string, auth *cliproxyauth.Auth) bool {
-	name := strings.ToLower(strings.TrimSpace(provider))
-	if name == "opencode" || name == "opencode-go" || strings.Contains(name, "opencode") {
-		return true
-	}
-	if auth != nil && auth.Attributes != nil {
-		baseURL := strings.ToLower(strings.TrimSpace(auth.Attributes["base_url"]))
-		if strings.Contains(baseURL, "opencode.ai") {
-			return true
-		}
-	}
-	return false
-}
-
-// helperHeaderValueCaseInsensitive returns the header value case-insensitively.
-func helperHeaderValueCaseInsensitive(headers http.Header, key string) string {
-	if headers == nil {
-		return ""
-	}
-	key = strings.ToLower(strings.TrimSpace(key))
-	for k, values := range headers {
-		if strings.ToLower(k) == key && len(values) > 0 {
-			return strings.TrimSpace(values[0])
-		}
-	}
-	return ""
 }
 
 // HttpRequest injects OpenAI-compatible credentials into the request and executes it.
@@ -245,7 +171,6 @@ func (e *OpenAICompatExecutor) executeWithCredentials(ctx context.Context, auth 
 
 	requestedModel := helps.PayloadRequestedModel(opts, req.Model)
 	requestPath := helps.PayloadRequestPath(opts)
-<<<<<<< HEAD
 	if helps.ShouldNormalizeOpenAIToolResultsForModel(compat, baseModel, requestedModel) {
 		helps.NormalizeOpenAIToolResultsTextOnlyDoc(doc)
 	}
@@ -259,21 +184,6 @@ func (e *OpenAICompatExecutor) executeWithCredentials(ctx context.Context, auth 
 	if opts.Alt == "responses/compact" {
 		_ = doc.Delete("stream")
 		sanitizeOpenAIResponsesReasoningEncryptedContentWithCompatModelAndBaseURLDoc(ctx, "openai compat executor", doc, true, resolveResponsesSignatureTargetModel(baseModel, req, opts), baseURL)
-||||||| fde40c5a0
-	translated = helps.ApplyPayloadConfigWithRequest(e.cfg, baseModel, to.String(), from.String(), "", translated, originalTranslated, requestedModel, requestPath, opts.Headers)
-	if opts.Alt == "responses/compact" {
-		if updated, errDelete := sjson.DeleteBytes(translated, "stream"); errDelete == nil {
-			translated = updated
-		}
-		translated = sanitizeOpenAIResponsesReasoningEncryptedContent(ctx, "openai compat executor", translated)
-=======
-	translated = helps.ApplyPayloadConfigWithRoot(e.cfg, baseModel, to.String(), "", translated, originalTranslated, requestedModel, requestPath)
-	if opts.Alt == "responses/compact" {
-		if updated, errDelete := sjson.DeleteBytes(translated, "stream"); errDelete == nil {
-			translated = updated
-		}
-		translated = sanitizeOpenAIResponsesReasoningEncryptedContent(ctx, "openai compat executor", translated)
->>>>>>> sync
 	}
 	url := strings.TrimSuffix(baseURL, "/") + endpoint
 	helps.ApplyPayloadConfigWithRequestDoc(e.cfg, baseModel, to.String(), from.String(), "", doc, originalTranslated, requestedModel, requestPath, opts.Headers)
@@ -292,15 +202,7 @@ func (e *OpenAICompatExecutor) executeWithCredentials(ctx context.Context, auth 
 	if auth != nil {
 		attrs = auth.Attributes
 	}
-<<<<<<< HEAD
 	util.ApplyCustomHeadersFromAttrs(httpReq, attrs, opts.Headers)
-||||||| fde40c5a0
-	util.ApplyCustomHeadersFromAttrs(httpReq, attrs)
-=======
-	util.ApplyCustomHeadersFromAttrs(httpReq, attrs)
-	// Add x-opencode-session header for opencode/opencode-go providers
-	e.addOpencodeSessionHeader(httpReq, &opts, auth)
->>>>>>> sync
 	var authID, authLabel, authType, authValue string
 	if auth != nil {
 		authID = auth.ID
@@ -408,15 +310,7 @@ func (e *OpenAICompatExecutor) executeImages(ctx context.Context, auth *cliproxy
 	if auth != nil {
 		attrs = auth.Attributes
 	}
-<<<<<<< HEAD
 	util.ApplyCustomHeadersFromAttrs(httpReq, attrs, opts.Headers)
-||||||| fde40c5a0
-	util.ApplyCustomHeadersFromAttrs(httpReq, attrs)
-=======
-	util.ApplyCustomHeadersFromAttrs(httpReq, attrs)
-	// Add x-opencode-session header for opencode/opencode-go providers
-	e.addOpencodeSessionHeader(httpReq, &opts, auth)
->>>>>>> sync
 	var authID, authLabel, authType, authValue string
 	if auth != nil {
 		authID = auth.ID
@@ -528,7 +422,6 @@ func (e *OpenAICompatExecutor) executeStreamWithCredentials(ctx context.Context,
 
 	requestedModel := helps.PayloadRequestedModel(opts, req.Model)
 	requestPath := helps.PayloadRequestPath(opts)
-<<<<<<< HEAD
 	if helps.ShouldNormalizeOpenAIToolResultsForModel(compat, baseModel, requestedModel) {
 		helps.NormalizeOpenAIToolResultsTextOnlyDoc(doc)
 	}
@@ -539,11 +432,6 @@ func (e *OpenAICompatExecutor) executeStreamWithCredentials(ctx context.Context,
 			return nil, err
 		}
 	}
-||||||| fde40c5a0
-	translated = helps.ApplyPayloadConfigWithRequest(e.cfg, baseModel, to.String(), from.String(), "", translated, originalTranslated, requestedModel, requestPath, opts.Headers)
-=======
-	translated = helps.ApplyPayloadConfigWithRoot(e.cfg, baseModel, to.String(), "", translated, originalTranslated, requestedModel, requestPath)
->>>>>>> sync
 
 	// Request usage data in the final streaming chunk so that token statistics
 	// are captured even when the upstream is an OpenAI-compatible provider.
@@ -566,15 +454,7 @@ func (e *OpenAICompatExecutor) executeStreamWithCredentials(ctx context.Context,
 	if auth != nil {
 		attrs = auth.Attributes
 	}
-<<<<<<< HEAD
 	util.ApplyCustomHeadersFromAttrs(httpReq, attrs, opts.Headers)
-||||||| fde40c5a0
-	util.ApplyCustomHeadersFromAttrs(httpReq, attrs)
-=======
-	util.ApplyCustomHeadersFromAttrs(httpReq, attrs)
-	// Add x-opencode-session header for opencode/opencode-go providers
-	e.addOpencodeSessionHeader(httpReq, &opts, auth)
->>>>>>> sync
 	httpReq.Header.Set("Accept", "text/event-stream")
 	httpReq.Header.Set("Cache-Control", "no-cache")
 	var authID, authLabel, authType, authValue string
@@ -894,15 +774,7 @@ func (e *OpenAICompatExecutor) executeImagesStream(ctx context.Context, auth *cl
 	if auth != nil {
 		attrs = auth.Attributes
 	}
-<<<<<<< HEAD
 	util.ApplyCustomHeadersFromAttrs(httpReq, attrs, opts.Headers)
-||||||| fde40c5a0
-	util.ApplyCustomHeadersFromAttrs(httpReq, attrs)
-=======
-	util.ApplyCustomHeadersFromAttrs(httpReq, attrs)
-	// Add x-opencode-session header for opencode/opencode-go providers
-	e.addOpencodeSessionHeader(httpReq, &opts, auth)
->>>>>>> sync
 	var authID, authLabel, authType, authValue string
 	if auth != nil {
 		authID = auth.ID

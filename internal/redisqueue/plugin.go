@@ -2,14 +2,7 @@ package redisqueue
 
 import (
 	"context"
-<<<<<<< HEAD
 	"net/http"
-||||||| fde40c5a0
-	"encoding/json"
-	"net/http"
-=======
-	"encoding/json"
->>>>>>> sync
 	"strings"
 	"time"
 
@@ -78,7 +71,6 @@ func (p *usageQueuePlugin) HandleUsage(ctx context.Context, record coreusage.Rec
 		}
 	}
 	requestID := strings.TrimSpace(internallogging.GetRequestID(ctx))
-<<<<<<< HEAD
 	traceID := strings.TrimSpace(record.TraceID)
 	if traceID == "" {
 		traceID = requestID
@@ -115,21 +107,6 @@ func (p *usageQueuePlugin) HandleUsage(ctx context.Context, record coreusage.Rec
 	if sessionID == "" || sessionID == parentSessionID {
 		parentSessionID = ""
 	}
-||||||| fde40c5a0
-	reasoningEffort := strings.TrimSpace(record.ReasoningEffort)
-	if reasoningEffort == "" {
-		reasoningEffort = coreusage.ReasoningEffortFromContext(ctx)
-	}
-	serviceTier := strings.TrimSpace(record.ServiceTier)
-	if serviceTier == "" {
-		serviceTier = strings.TrimSpace(record.RequestServiceTier)
-	}
-	if serviceTier == "" {
-		serviceTier = coreusage.ServiceTierFromContext(ctx)
-	}
-	responseServiceTier := strings.TrimSpace(record.ResponseServiceTier)
-=======
->>>>>>> sync
 
 	usageDetail := coreusage.EnsureTokenBreakdownForProvider(record.Detail, record.Provider, record.ExecutorType)
 	tokens := tokenStats{
@@ -172,7 +149,6 @@ func (p *usageQueuePlugin) HandleUsage(ctx context.Context, record coreusage.Rec
 	}
 
 	detail := requestDetail{
-<<<<<<< HEAD
 		Timestamp:        timestamp,
 		LatencyMs:        record.Latency.Milliseconds(),
 		TTFTMs:           record.TTFT.Milliseconds(),
@@ -189,30 +165,9 @@ func (p *usageQueuePlugin) HandleUsage(ctx context.Context, record coreusage.Rec
 		Stream:           stream,
 		Fail:             fail,
 		ResponseHeaders:  record.ResponseHeaders,
-||||||| fde40c5a0
-		Timestamp:       timestamp,
-		LatencyMs:       record.Latency.Milliseconds(),
-		TTFTMs:          record.TTFT.Milliseconds(),
-		Source:          record.Source,
-		AuthIndex:       record.AuthIndex,
-		Tokens:          tokens,
-		Failed:          failed,
-		Generate:        coreusage.GenerateEnabled(record.Generate),
-		Fail:            fail,
-		ResponseHeaders: record.ResponseHeaders,
-=======
-		Timestamp: timestamp,
-		LatencyMs: record.Latency.Milliseconds(),
-		Source:    record.Source,
-		AuthIndex: record.AuthIndex,
-		Tokens:    tokens,
-		Failed:    failed,
-		Fail:      fail,
->>>>>>> sync
 	}
 
 	payload, err := json.Marshal(queuedUsageDetail{
-<<<<<<< HEAD
 		requestDetail:         detail,
 		AccountingVersion:     coreusage.TokenAccountingSchemaVersion,
 		TokenBreakdown:        usageDetail.TokenBreakdown,
@@ -256,29 +211,6 @@ func (p *usageQueuePlugin) HandleUsage(ctx context.Context, record coreusage.Rec
 		Iterations:            usageDetail.IterationSlice(),
 		CostDetails:           usageDetail.CostDetails.Clone(),
 		Measurements:          usageDetail.MeasurementSlice(),
-||||||| fde40c5a0
-		requestDetail:       detail,
-		Provider:            provider,
-		ExecutorType:        executorType,
-		Model:               modelName,
-		Alias:               aliasName,
-		Endpoint:            resolveEndpoint(ctx),
-		AuthType:            authType,
-		APIKey:              apiKey,
-		RequestID:           requestID,
-		ReasoningEffort:     reasoningEffort,
-		ServiceTier:         serviceTier,
-		ResponseServiceTier: responseServiceTier,
-=======
-		requestDetail: detail,
-		Provider:      provider,
-		Model:         modelName,
-		Alias:         aliasName,
-		Endpoint:      resolveEndpoint(ctx),
-		AuthType:      authType,
-		APIKey:        apiKey,
-		RequestID:     requestID,
->>>>>>> sync
 	})
 	if err != nil {
 		return
@@ -292,7 +224,6 @@ func (p *usageQueuePlugin) HandleUsage(ctx context.Context, record coreusage.Rec
 
 type queuedUsageDetail struct {
 	requestDetail
-<<<<<<< HEAD
 	AccountingVersion     int                         `json:"accounting_version"`
 	TokenBreakdown        coreusage.TokenBreakdown    `json:"token_breakdown"`
 	Provider              string                      `json:"provider"`
@@ -335,31 +266,9 @@ type queuedUsageDetail struct {
 	Iterations            []coreusage.IterationUsage  `json:"iterations,omitempty"`
 	CostDetails           *coreusage.CostDetails      `json:"cost_details,omitempty"`
 	Measurements          []coreusage.Measurement     `json:"measurements,omitempty"`
-||||||| fde40c5a0
-	Provider            string `json:"provider"`
-	ExecutorType        string `json:"executor_type"`
-	Model               string `json:"model"`
-	Alias               string `json:"alias"`
-	Endpoint            string `json:"endpoint"`
-	AuthType            string `json:"auth_type"`
-	APIKey              string `json:"api_key"`
-	RequestID           string `json:"request_id"`
-	ReasoningEffort     string `json:"reasoning_effort"`
-	ServiceTier         string `json:"service_tier"`
-	ResponseServiceTier string `json:"response_service_tier,omitempty"`
-=======
-	Provider  string `json:"provider"`
-	Model     string `json:"model"`
-	Alias     string `json:"alias"`
-	Endpoint  string `json:"endpoint"`
-	AuthType  string `json:"auth_type"`
-	APIKey    string `json:"api_key"`
-	RequestID string `json:"request_id"`
->>>>>>> sync
 }
 
 type requestDetail struct {
-<<<<<<< HEAD
 	Timestamp        time.Time         `json:"timestamp"`
 	LatencyMs        int64             `json:"latency_ms"`
 	TTFTMs           int64             `json:"ttft_ms"`
@@ -376,26 +285,6 @@ type requestDetail struct {
 	Stream           bool              `json:"stream"`
 	Fail             coreusage.Failure `json:"fail"`
 	ResponseHeaders  http.Header       `json:"response_headers,omitempty"`
-||||||| fde40c5a0
-	Timestamp       time.Time   `json:"timestamp"`
-	LatencyMs       int64       `json:"latency_ms"`
-	TTFTMs          int64       `json:"ttft_ms"`
-	Source          string      `json:"source"`
-	AuthIndex       string      `json:"auth_index"`
-	Tokens          tokenStats  `json:"tokens"`
-	Failed          bool        `json:"failed"`
-	Generate        bool        `json:"generate"`
-	Fail            failDetail  `json:"fail"`
-	ResponseHeaders http.Header `json:"response_headers,omitempty"`
-=======
-	Timestamp time.Time  `json:"timestamp"`
-	LatencyMs int64      `json:"latency_ms"`
-	Source    string     `json:"source"`
-	AuthIndex string     `json:"auth_index"`
-	Tokens    tokenStats `json:"tokens"`
-	Failed    bool       `json:"failed"`
-	Fail      failDetail `json:"fail"`
->>>>>>> sync
 }
 
 type tokenStats struct {

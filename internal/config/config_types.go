@@ -835,6 +835,10 @@ type RemoteManagement struct {
 	// PanelGitHubRepository overrides the GitHub repository used to fetch the management panel asset.
 	// Accepts either a repository URL (https://github.com/org/repo) or an API releases endpoint.
 	PanelGitHubRepository string `yaml:"panel-github-repository"`
+	// PanelRelease pins the management panel to a specific release tag instead of
+	// always taking the latest. Use this when the newest panel requires a newer
+	// management API than this build serves.
+	PanelRelease string `yaml:"panel-release,omitempty"`
 	// BaseURL specifies the base URL of the remote management API for TUI client mode (e.g. "https://proxy.example.com").
 	BaseURL string `yaml:"base-url,omitempty" json:"base-url,omitempty"`
 }

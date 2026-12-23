@@ -13,7 +13,6 @@ const (
 	AuthSourceObjectStore = "objectstore"
 	AuthSourcePostgres    = "postgres"
 
-<<<<<<< HEAD
 	AttributeAPIKey                      = "api_key"
 	AttributeAuthKind                    = "auth_kind"
 	AttributeCodexAlphaSearch            = "codex_alpha_search"
@@ -21,28 +20,13 @@ const (
 	AttributeCodexDisableImageGeneration = "codex_disable_image_generation"
 	AttributeConfigIndex                 = "config_index"
 	AttributeConfiguredAccountID         = "configured_account_id"
+	AttributeExcludedModels              = "excluded_models"
 	AttributeHTTPToWebsockets            = "http_to_websockets"
 	AttributePath                        = "path"
 	AttributeRuntimeOnly                 = "runtime_only"
 	AttributeSource                      = "source"
 	AttributeSourceBackend               = "source_backend"
 	AttributeWeight                      = "weight"
-||||||| fde40c5a0
-	AttributeAPIKey        = "api_key"
-	AttributeAuthKind      = "auth_kind"
-	AttributePath          = "path"
-	AttributeRuntimeOnly   = "runtime_only"
-	AttributeSource        = "source"
-	AttributeSourceBackend = "source_backend"
-=======
-	AttributeAPIKey         = "api_key"
-	AttributeAuthKind       = "auth_kind"
-	AttributeExcludedModels = "excluded_models"
-	AttributePath           = "path"
-	AttributeRuntimeOnly    = "runtime_only"
-	AttributeSource         = "source"
-	AttributeSourceBackend  = "source_backend"
->>>>>>> sync
 )
 
 // ConfiguredAccountID returns the optional operator-configured logical account

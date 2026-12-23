@@ -1366,29 +1366,19 @@ func (h *Handler) PatchOAuthModelAlias(c *gin.Context) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	if len(normalized) == 0 {
-		// Only delete if channel exists, otherwise just create empty entry
-		if h.cfg.OAuthModelAlias != nil {
-			if _, ok := h.cfg.OAuthModelAlias[channel]; ok {
-				delete(h.cfg.OAuthModelAlias, channel)
-				if len(h.cfg.OAuthModelAlias) == 0 {
-					h.cfg.OAuthModelAlias = nil
-				}
-				h.persist(c)
-				return
-			}
-		}
-		// Create new channel with empty aliases
 		if h.cfg.OAuthModelAlias == nil {
-			h.cfg.OAuthModelAlias = make(map[string][]config.OAuthModelAlias)
+			c.JSON(404, gin.H{"error": "channel not found"})
+			return
 		}
-<<<<<<< HEAD
+		if _, ok := h.cfg.OAuthModelAlias[channel]; !ok {
+			c.JSON(404, gin.H{"error": "channel not found"})
+			return
+		}
+		delete(h.cfg.OAuthModelAlias, channel)
+		if len(h.cfg.OAuthModelAlias) == 0 {
+			h.cfg.OAuthModelAlias = nil
+		}
 		h.persistLocked(c)
-||||||| fde40c5a0
-		h.persist(c)
-=======
-		h.cfg.OAuthModelAlias[channel] = []config.OAuthModelAlias{}
-		h.persist(c)
->>>>>>> sync
 		return
 	}
 	if h.cfg.OAuthModelAlias == nil {
@@ -1417,7 +1407,6 @@ func (h *Handler) DeleteOAuthModelAlias(c *gin.Context) {
 		c.JSON(404, gin.H{"error": "channel not found"})
 		return
 	}
-<<<<<<< HEAD
 	delete(h.cfg.OAuthModelAlias, channel)
 	if len(h.cfg.OAuthModelAlias) == 0 {
 		h.cfg.OAuthModelAlias = nil
@@ -1526,19 +1515,6 @@ func (h *Handler) DeleteOAuthRequestScopedErrors(c *gin.Context) {
 		h.cfg.OAuthRequestScopedErrors = nil
 	}
 	h.persistLocked(c)
-||||||| fde40c5a0
-	delete(h.cfg.OAuthModelAlias, channel)
-	if len(h.cfg.OAuthModelAlias) == 0 {
-		h.cfg.OAuthModelAlias = nil
-	}
-	h.persist(c)
-=======
-	// Set to nil instead of deleting the key so that the "explicitly disabled"
-	// marker survives config reload and prevents SanitizeOAuthModelAlias from
-	// re-injecting default aliases (fixes #222).
-	h.cfg.OAuthModelAlias[channel] = nil
-	h.persist(c)
->>>>>>> sync
 }
 
 // codex-api-key: []CodexKey

@@ -412,21 +412,15 @@ func (h *Handler) managementAuthSnapshot() managementAuthConfig {
 // AuthenticateManagementKey verifies the provided management key for the given client.
 // It mirrors the behaviour of Middleware() so non-HTTP callers can reuse the same logic.
 func (h *Handler) AuthenticateManagementKey(clientIP string, localClient bool, provided string) (bool, int, string) {
-<<<<<<< HEAD
 	return h.authenticateManagementKey(h.managementAuthSnapshot(), clientIP, localClient, provided)
 }
 
 func (h *Handler) authenticateManagementKey(cfg managementAuthConfig, clientIP string, localClient bool, provided string) (bool, int, string) {
 	const maxFailures = 5
-||||||| fde40c5a0
-	const maxFailures = 5
-=======
-	const maxFailures = 15 // Increased from 5
->>>>>>> sync
 	const banDuration = 30 * time.Minute
 
 	if h == nil {
-		return true, 0, ""
+		return false, http.StatusForbidden, "remote management disabled"
 	}
 	allowRemote := cfg.allowRemote || h.allowRemoteOverride
 	secretHash := cfg.secretHash
@@ -499,29 +493,14 @@ func (h *Handler) authenticateManagementKey(cfg managementAuthConfig, clientIP s
 		return true, 0, ""
 	}
 
-<<<<<<< HEAD
 	if secretHash == "" || !h.authCache.verify(secretHash, provided) {
 		fail()
 		return false, http.StatusUnauthorized, "invalid management key"
-||||||| fde40c5a0
-	if secretHash == "" || bcrypt.CompareHashAndPassword([]byte(secretHash), []byte(provided)) != nil {
-		fail()
-		return false, http.StatusUnauthorized, "invalid management key"
-=======
-	if secretHash != "" {
-		if subtle.ConstantTimeCompare([]byte(provided), []byte(secretHash)) == 1 {
-			reset()
-			return true, 0, ""
-		}
-		if bcrypt.CompareHashAndPassword([]byte(secretHash), []byte(provided)) == nil {
-			reset()
-			return true, 0, ""
-		}
->>>>>>> sync
 	}
 
-	fail()
-	return false, http.StatusUnauthorized, "invalid management key"
+	reset()
+
+	return true, 0, ""
 }
 
 // persistLocked saves the current in-memory config to disk.

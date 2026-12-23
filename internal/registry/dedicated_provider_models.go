@@ -3,7 +3,7 @@ package registry
 import (
 	"strings"
 
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/constant"
+	"github.com/router-for-me/CLIProxyAPI/v8/internal/constant"
 )
 
 // openCodeCuratedWindows is the curated per-model context window table for the

@@ -19,20 +19,12 @@ import (
 )
 
 const (
-<<<<<<< HEAD
 	// antigravityFallbackVersion is the client version reported when the hub
 	// manifest has not been fetched yet or cannot be reached. Cloud Code rejects
 	// newer models for clients below 2.23.0, so this floor must stay at or above
 	// that version.
 	antigravityFallbackVersion = "2.40.0"
 	antigravityHubPlatform     = "os_type=darwin; arch=arm64"
-||||||| fde40c5a0
-	antigravityFallbackVersion = "2.2.1"
-	antigravityHubPlatform     = "darwin/arm64"
-=======
-	antigravityFallbackVersion = "2.15.1"
-	antigravityHubPlatform     = "darwin/arm64"
->>>>>>> sync
 	antigravityVersionCacheTTL = 6 * time.Hour
 	antigravityFetchTimeout    = 10 * time.Second
 )

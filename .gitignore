@@ -5,6 +5,7 @@ cli-proxy-api
 # Configuration
 config.yaml
 .env
+
 # Generated content
 bin/*
 /logs
@@ -13,16 +14,20 @@ temp/*
 refs/*
 plugins/*
 examples/plugin/bin/*
+
 # Storage backends
 pgstore/*
 gitstore/*
 objectstore/*
+
 # Static assets
 static/*
+
 # Authentication data
 auths/*
 /auths
 !auths/.gitkeep
+
 # Documentation
 docs/*
 !docs/codex-persistent.md
@@ -33,6 +38,7 @@ AGENTS.md
 CLAUDE.md
 GEMINI.md
 AGENTS.override.md
+
 # Tooling metadata
 .vscode/*
 .worktrees/
@@ -53,28 +59,14 @@ _bmad/*
 _bmad-output/*
 .gocache/
 .gitnexus/
+
 # macOS
 .DS_Store
 ._*
+
 # docker
 docker-compose.override.yml
+
+
 # Local LLM Wiki vault
 .llm-wiki
-cliproxy
-/server
-.mcp.json
-logs/*
-tmp/*
-.mcp/cache/
-# Opencode
-.beads/
-.opencode/
-.cli-proxy-api/
-.venv/
-*.bak
-.memsearch
-# Spec-kit per-feature runtime state (not product code)
-.specify/feature.json
-# Python bytecode (spec-kit extension scripts)
-__pycache__/
-*.pyc

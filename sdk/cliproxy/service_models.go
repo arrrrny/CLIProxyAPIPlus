@@ -204,6 +204,8 @@ func (s *Service) registerModelsForAuthWithConfigAndCache(ctx context.Context, c
 				applyModelNamespace(model, provider, model.ID, model.ID)
 			}
 		}
+	case "kiro":
+		models = s.fetchKiroModels(a)
 	case constant.GoogleUltra:
 		models = sdkAuth.DefaultOAuthModels(provider)
 	case "meta":

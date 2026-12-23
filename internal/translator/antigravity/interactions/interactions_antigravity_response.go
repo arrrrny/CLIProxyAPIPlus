@@ -3,7 +3,6 @@ package interactions
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"fmt"
 	"strings"
 	"sync/atomic"
@@ -555,7 +554,6 @@ func appendAntigravityPartToInteractionsStream(out [][]byte, st *antigravityToIn
 		return appendAntigravityThoughtSignature(out, st, part)
 	}
 	if fc := part.Get("functionCall"); fc.Exists() {
-<<<<<<< HEAD
 		hasPartialArgs := antigravityHasPartialArgs(fc)
 		willContinue, explicitWillContinue := antigravityWillContinueState(fc)
 		isContinuation := st.ActiveToolCall != nil && st.ActiveToolCall.canContinueWith(fc)
@@ -674,23 +672,6 @@ func appendAntigravityPartToInteractionsStream(out [][]byte, st *antigravityToIn
 				out = appendAntigravityInteractionsArgumentsDelta(out, st, delta)
 			}
 			return out
-||||||| fde40c5a0
-		out = appendAntigravityThoughtSignature(out, st, part)
-		out = ensureAntigravityInteractionsStep(out, st, "function_call", fc)
-		delta := []byte(`{"index":0,"delta":{"arguments":"","type":"arguments_delta"},"event_type":"step.delta"}`)
-		delta, _ = sjson.SetBytes(delta, "index", st.ActiveStepIndex)
-		arguments := `{}`
-		if args := fc.Get("args"); args.Exists() {
-			arguments = args.Raw
-=======
-		out = appendAntigravityThoughtSignature(out, st, part)
-		out = ensureAntigravityInteractionsStep(out, st, "function_call", fc)
-		delta := []byte(`{"index":0,"delta":{"arguments":"","type":"arguments_delta"},"event_type":"step.delta"}`)
-		delta, _ = sjson.SetBytes(delta, "index", st.ActiveStepIndex)
-		arguments := `{}`
-		if args := fc.Get("args"); args.Exists() {
-			arguments = string(sanitizeAntigravityToolArguments([]byte(args.Raw)))
->>>>>>> sync
 		}
 		if st.ActiveToolCall != nil {
 			out = appendAntigravityInteractionsStepStop(out, st)
@@ -744,7 +725,6 @@ func antigravityPartToInteractionsSteps(part ojson.Result, stepIndex int, toolID
 		if sig != "" {
 			steps = append(steps, antigravityThoughtStepJSON(sig, ""))
 		}
-<<<<<<< HEAD
 		stepDoc := ojson.NewDoc([]byte(`{"type":"function_call","name":"","arguments":{}}`))
 		_ = stepDoc.Set("name", fc.Get("name").String())
 		id := toolIDs.claim(antigravityFunctionPartID(fc), stepIndex+len(steps))
@@ -753,18 +733,6 @@ func antigravityPartToInteractionsSteps(part ojson.Result, stepIndex int, toolID
 		translatorcommon.SetGeminiFunctionCallArgsDoc(stepDoc, "arguments", fc.Get("args"))
 		steps = append(steps, stepDoc.Bytes())
 		return steps
-||||||| fde40c5a0
-		if args := fc.Get("args"); args.Exists() {
-			step, _ = sjson.SetRawBytes(step, "arguments", []byte(args.Raw))
-		}
-		return step
-=======
-		if args := fc.Get("args"); args.Exists() {
-			sanitized := sanitizeAntigravityToolArguments([]byte(args.Raw))
-			step, _ = sjson.SetRawBytes(step, "arguments", sanitized)
-		}
-		return step
->>>>>>> sync
 	}
 	if fr := part.Get("functionResponse"); fr.Exists() {
 		stepDoc := ojson.NewDoc([]byte(`{"type":"function_result","name":"","result":{}}`))
@@ -867,7 +835,6 @@ func antigravityInlineDataToInteractionsContent(inline ojson.Result) []byte {
 	return itemDoc.Bytes()
 }
 
-<<<<<<< HEAD
 func antigravityFunctionCallArgsString(args ojson.Result) string {
 	if args.IsObject() {
 		raw := strings.TrimSpace(args.Raw)
@@ -885,101 +852,6 @@ func antigravityFunctionCallArgsString(args ojson.Result) string {
 }
 
 func hasAntigravityStreamUsage(root ojson.Result) bool {
-||||||| fde40c5a0
-func hasAntigravityStreamUsage(root gjson.Result) bool {
-=======
-// antigravitySchemaFields are JSON Schema metadata keywords that may appear when a
-// model leaks a tool definition into the arguments field instead of argument values.
-var antigravitySchemaFields = map[string]bool{
-	"type":                 true,
-	"description":          true,
-	"properties":           true,
-	"required":             true,
-	"items":                true,
-	"additionalProperties": true,
-	"enum":                 true,
-	"format":               true,
-	"pattern":              true,
-	"minLength":            true,
-	"maxLength":            true,
-	"minimum":              true,
-	"maximum":              true,
-	"default":              true,
-	"$schema":              true,
-	"$ref":                 true,
-	"definitions":          true,
-}
-
-// sanitizeAntigravityToolArguments strips JSON Schema metadata fields from tool call arguments.
-// Antigravity models sometimes return tool definitions (with description, type, properties, etc.)
-// instead of just argument values, causing validation errors like:
-// "must NOT have additional property 'description'"
-//
-// Stripping is gated on a positive schema-leak signal so that a legitimate argument
-// whose name happens to be a schema keyword (e.g. {"pattern": "..."} for a regex tool)
-// is preserved rather than silently dropped.
-func sanitizeAntigravityToolArguments(argsJSON []byte) []byte {
-	if len(argsJSON) == 0 {
-		return argsJSON
-	}
-
-	// Unmarshal once; a non-object (array, scalar, null) fails to decode into a map
-	// and is returned untouched.
-	var result map[string]json.RawMessage
-	if err := json.Unmarshal(argsJSON, &result); err != nil {
-		return argsJSON
-	}
-
-	if !isAntigravitySchemaLeak(result) {
-		return argsJSON
-	}
-
-	cleaned := make(map[string]json.RawMessage, len(result))
-	for key, value := range result {
-		if !antigravitySchemaFields[key] {
-			cleaned[key] = value
-		}
-	}
-
-	sanitized, err := json.Marshal(cleaned)
-	if err != nil {
-		return argsJSON
-	}
-
-	return sanitized
-}
-
-// isAntigravitySchemaLeak reports whether an arguments object is a leaked JSON Schema
-// definition rather than real argument values. A lone schema keyword such as "pattern",
-// "format", or "type" is a valid argument name, so a single match is not enough. The
-// strip is gated on a structural signal that never appears as a plain argument value
-// ("properties", "additionalProperties", "$schema", "$ref", "definitions"), or on
-// {"type":"object"} accompanied by at least one other schema keyword.
-func isAntigravitySchemaLeak(obj map[string]json.RawMessage) bool {
-	for key := range obj {
-		switch key {
-		case "properties", "additionalProperties", "$schema", "$ref", "definitions":
-			return true
-		}
-	}
-	rawType, ok := obj["type"]
-	if !ok {
-		return false
-	}
-	var typeStr string
-	if json.Unmarshal(rawType, &typeStr) != nil || typeStr != "object" {
-		return false
-	}
-	for key := range obj {
-		if key != "type" && antigravitySchemaFields[key] {
-			return true
-		}
-	}
-	return false
-}
-
-func hasAntigravityStreamUsage(root gjson.Result) bool {
->>>>>>> sync
 	usage := antigravityUsageNode(root)
 	if !usage.Exists() {
 		return false

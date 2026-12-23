@@ -160,17 +160,7 @@ func (e *KimiExecutor) Execute(ctx context.Context, auth *cliproxyauth.Auth, req
 
 	requestedModel := helps.PayloadRequestedModel(opts, req.Model)
 	requestPath := helps.PayloadRequestPath(opts)
-<<<<<<< HEAD
 	if err = normalizeKimiToolMessageLinksDoc(doc); err != nil {
-||||||| fde40c5a0
-	body = helps.ApplyPayloadConfigWithRequest(e.cfg, baseModel, to.String(), from.String(), "", body, originalTranslated, requestedModel, requestPath, opts.Headers)
-	body, err = normalizeKimiToolMessageLinks(body)
-	if err != nil {
-=======
-	body = helps.ApplyPayloadConfigWithRoot(e.cfg, baseModel, to.String(), "", body, originalTranslated, requestedModel, requestPath)
-	body, err = normalizeKimiToolMessageLinks(body)
-	if err != nil {
->>>>>>> sync
 		return resp, err
 	}
 	normalizeKimiToolsDoc(doc)
@@ -313,17 +303,7 @@ func (e *KimiExecutor) ExecuteStream(ctx context.Context, auth *cliproxyauth.Aut
 	}
 	requestedModel := helps.PayloadRequestedModel(opts, req.Model)
 	requestPath := helps.PayloadRequestPath(opts)
-<<<<<<< HEAD
 	if err = normalizeKimiToolMessageLinksDoc(doc); err != nil {
-||||||| fde40c5a0
-	body = helps.ApplyPayloadConfigWithRequest(e.cfg, baseModel, to.String(), from.String(), "", body, originalTranslated, requestedModel, requestPath, opts.Headers)
-	body, err = normalizeKimiToolMessageLinks(body)
-	if err != nil {
-=======
-	body = helps.ApplyPayloadConfigWithRoot(e.cfg, baseModel, to.String(), "", body, originalTranslated, requestedModel, requestPath)
-	body, err = normalizeKimiToolMessageLinks(body)
-	if err != nil {
->>>>>>> sync
 		return nil, err
 	}
 	normalizeKimiToolsDoc(doc)

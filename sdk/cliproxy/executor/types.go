@@ -11,9 +11,6 @@ import (
 // RequestedModelMetadataKey stores the client-requested model name in Options.Metadata.
 const RequestedModelMetadataKey = "requested_model"
 
-// ReasoningEffortMetadataKey stores the requested reasoning effort in Options.Metadata.
-const ReasoningEffortMetadataKey = "reasoning_effort"
-
 // RequestPathMetadataKey stores the inbound HTTP request path (e.g. "/v1/images/generations") in Options.Metadata.
 // It is optional and may be absent for non-HTTP executions.
 const RequestPathMetadataKey = "request_path"
@@ -27,7 +24,6 @@ const TraceIDMetadataKey = "trace_id"
 // DisallowFreeAuthMetadataKey instructs auth selection to skip known free-tier credentials.
 const DisallowFreeAuthMetadataKey = "disallow_free_auth"
 
-<<<<<<< HEAD
 // RequireImageGenerationMetadataKey marks /v1/images/* requests so auth selection
 // enforces per-credential disable-image-generation eligibility.
 const RequireImageGenerationMetadataKey = "require_image_generation"
@@ -50,22 +46,6 @@ const ServiceTierMetadataKey = "service_tier"
 // Missing or true means generation is enabled; only an explicit false disables generation.
 const GenerateMetadataKey = "generate"
 
-||||||| fde40c5a0
-// AuthSelectionModelMetadataKey overrides the model used only for auth selection.
-const AuthSelectionModelMetadataKey = "auth_selection_model"
-
-// ReasoningEffortMetadataKey stores the client-requested reasoning effort for usage logs.
-const ReasoningEffortMetadataKey = "reasoning_effort"
-
-// ServiceTierMetadataKey stores the client-requested service tier for usage logs.
-const ServiceTierMetadataKey = "service_tier"
-
-// GenerateMetadataKey stores whether the client requested actual generation for usage logs.
-// Missing or true means generation is enabled; only an explicit false disables generation.
-const GenerateMetadataKey = "generate"
-
-=======
->>>>>>> sync
 const (
 	// PinnedAuthMetadataKey locks execution to a specific auth ID.
 	PinnedAuthMetadataKey = "pinned_auth_id"
@@ -85,7 +65,6 @@ const (
 	FinalizedResponseFormatCallbackMetadataKey = "finalized_response_format_callback"
 	// ExecutionSessionMetadataKey identifies a long-lived downstream execution session.
 	ExecutionSessionMetadataKey = "execution_session_id"
-<<<<<<< HEAD
 	// DerivedSessionIDMetadataKey stores a stable session identity inferred from request context.
 	// It may be used to derive a provider session identity.
 	DerivedSessionIDMetadataKey = "derived_session_id"
@@ -129,15 +108,6 @@ const (
 	// CrossAccountFailoverMetadataKey indicates that the current execution attempt failed over
 	// to a different credential than the session's previously bound or attempted auth.
 	CrossAccountFailoverMetadataKey = "cross_account_failover"
-||||||| fde40c5a0
-=======
-	// ServiceTierMetadataKey stores the client-requested service tier in Options.Metadata.
-	ServiceTierMetadataKey = "service_tier"
-	// GenerateMetadataKey controls image generation for the request.
-	GenerateMetadataKey = "generate"
-	// AuthSelectionModelMetadataKey stores the model name used during auth selection.
-	AuthSelectionModelMetadataKey = "auth_selection_model"
->>>>>>> sync
 )
 
 // Request encapsulates the translated payload that will be sent to a provider executor.

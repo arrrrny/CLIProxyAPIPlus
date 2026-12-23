@@ -17,13 +17,13 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	cursorauth "github.com/router-for-me/CLIProxyAPI/v7/internal/auth/cursor"
-	cursorproto "github.com/router-for-me/CLIProxyAPI/v7/internal/auth/cursor/proto"
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/config"
-	"github.com/router-for-me/CLIProxyAPI/v7/internal/registry"
-	cliproxyauth "github.com/router-for-me/CLIProxyAPI/v7/sdk/cliproxy/auth"
-	cliproxyexecutor "github.com/router-for-me/CLIProxyAPI/v7/sdk/cliproxy/executor"
-	sdktranslator "github.com/router-for-me/CLIProxyAPI/v7/sdk/translator"
+	cursorauth "github.com/router-for-me/CLIProxyAPI/v8/internal/auth/cursor"
+	cursorproto "github.com/router-for-me/CLIProxyAPI/v8/internal/auth/cursor/proto"
+	"github.com/router-for-me/CLIProxyAPI/v8/internal/config"
+	"github.com/router-for-me/CLIProxyAPI/v8/internal/registry"
+	cliproxyauth "github.com/router-for-me/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	cliproxyexecutor "github.com/router-for-me/CLIProxyAPI/v8/sdk/cliproxy/executor"
+	sdktranslator "github.com/router-for-me/CLIProxyAPI/v8/sdk/translator"
 	log "github.com/sirupsen/logrus"
 	"github.com/tidwall/gjson"
 	"golang.org/x/net/http2"
@@ -1251,7 +1251,7 @@ func extractImages(content gjson.Result) []cursorproto.ImageData {
 		if part.Get("type").String() == "image_url" {
 			url := part.Get("image_url.url").String()
 			if strings.HasPrefix(url, "data:") {
-				img := parseDataURL(url)
+				img := parseCursorImageDataURL(url)
 				if img != nil {
 					images = append(images, *img)
 				}
@@ -1261,7 +1261,7 @@ func extractImages(content gjson.Result) []cursorproto.ImageData {
 	return images
 }
 
-func parseDataURL(url string) *cursorproto.ImageData {
+func parseCursorImageDataURL(url string) *cursorproto.ImageData {
 	// data:image/png;base64,...
 	if !strings.HasPrefix(url, "data:") {
 		return nil
