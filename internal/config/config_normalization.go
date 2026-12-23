@@ -174,29 +174,9 @@ func normalizeClaudeBetaNames(names []string) []string {
 // It trims whitespace, normalizes channel keys to lower-case, drops empty entries,
 // allows multiple aliases per upstream name, and ensures aliases are unique within each channel.
 func (cfg *Config) SanitizeOAuthModelAlias() {
-	if cfg == nil {
+	if cfg == nil || len(cfg.OAuthModelAlias) == 0 {
 		return
 	}
-	// Inject channel defaults when the channel is absent in user config.
-	// Presence is checked case-insensitively and includes explicit nil/empty markers.
-	if cfg.OAuthModelAlias == nil {
-		cfg.OAuthModelAlias = make(map[string][]OAuthModelAlias)
-	}
-	hasChannel := func(channel string) bool {
-		for k := range cfg.OAuthModelAlias {
-			if strings.EqualFold(strings.TrimSpace(k), channel) {
-				return true
-			}
-		}
-		return false
-	}
-	if !hasChannel("kiro") {
-		cfg.OAuthModelAlias["kiro"] = defaultKiroAliases()
-	}
-	if !hasChannel("github-copilot") {
-		cfg.OAuthModelAlias["github-copilot"] = defaultGitHubCopilotAliases()
-	}
-
 	rawChannels := make([]string, 0, len(cfg.OAuthModelAlias))
 	for rawChannel := range cfg.OAuthModelAlias {
 		rawChannels = append(rawChannels, rawChannel)
@@ -399,8 +379,14 @@ func (cfg *Config) SanitizeOpenAICompatibility() {
 			e.APIKeyEntries[j].AccountID = strings.TrimSpace(e.APIKeyEntries[j].AccountID)
 		}
 		if e.BaseURL == "" {
-			// Skip providers with no base-url; treated as removed
-			continue
+			// Providers with a well-known base URL are usable without an
+			// explicit base-url: the dedicated-provider refresh and routing
+			// fall back to the default endpoint.
+			if def := defaultProviderBaseURL(e.Name); def != "" {
+				e.BaseURL = def
+			} else {
+				continue
+			}
 		}
 		out = append(out, e)
 	}

@@ -102,6 +102,18 @@ func (h *OpenAIAPIHandler) OpenAIModels(c *gin.Context) {
 			filteredModel["owned_by"] = ownedBy
 		}
 
+		// Carry the context window through from the registry when it is known.
+		// Omit it when absent or zero so downstream clients never see a
+		// fabricated value.
+		if cl, ok := model["context_length"]; ok && positiveInt(cl) {
+			filteredModel["context_length"] = cl
+		}
+
+		// max_completion_tokens is carried through with the same rule.
+		if mc, ok := model["max_completion_tokens"]; ok && positiveInt(mc) {
+			filteredModel["max_completion_tokens"] = mc
+		}
+
 		filteredModels[i] = filteredModel
 	}
 

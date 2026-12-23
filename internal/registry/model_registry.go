@@ -814,14 +814,26 @@ func (r *ModelRegistry) registerClientLocked(clientID, clientProvider string, mo
 		model := newModels[id]
 		if reg, ok := r.models[id]; ok {
 			hasWebSearch := model.SupportsWebSearch || r.hasClientSupportingWebSearchLocked(id, "", clientID)
+			prev := reg.Info
 			reg.Info = cloneModelInfo(model)
+			// Preserve an existing known context window when the incoming model
+			// reports none, so a windowless client registration does not zero a
+			// curated window already in the catalog.
+			if prev != nil {
+				if reg.Info.ContextLength <= 0 && prev.ContextLength > 0 {
+					reg.Info.ContextLength = prev.ContextLength
+				}
+				if reg.Info.MaxCompletionTokens <= 0 && prev.MaxCompletionTokens > 0 {
+					reg.Info.MaxCompletionTokens = prev.MaxCompletionTokens
+				}
+			}
 			reg.Info.SupportsWebSearch = hasWebSearch
 			if provider != "" {
 				if reg.InfoByProvider == nil {
 					reg.InfoByProvider = make(map[string]*ModelInfo)
 				}
 				hasProvWebSearch := model.SupportsWebSearch || r.hasClientSupportingWebSearchLocked(id, provider, clientID)
-				reg.InfoByProvider[provider] = cloneModelInfo(model)
+				reg.InfoByProvider[provider] = cloneModelInfo(reg.Info)
 				reg.InfoByProvider[provider].SupportsWebSearch = hasProvWebSearch
 			}
 			if providerChanged && oldProvider != "" && reg.InfoByProvider != nil && reg.InfoByProvider[oldProvider] != nil {
@@ -2390,17 +2402,26 @@ func (r *ModelRegistry) convertModelToMap(model *ModelInfo, handlerType string) 
 		if model.Description != "" {
 			result["description"] = model.Description
 		}
+		// Prefer the OpenAI-style context window; fall back to the Gemini-native
+		// inputTokenLimit so Gemini-family models still expose a context window.
 		if model.ContextLength > 0 {
 			result["context_length"] = model.ContextLength
+		} else if model.InputTokenLimit > 0 {
+			result["context_length"] = model.InputTokenLimit
 		}
 		if model.MaxContextLength > 0 {
 			result["max_context_length"] = model.MaxContextLength
 		}
 		if model.MaxCompletionTokens > 0 {
 			result["max_completion_tokens"] = model.MaxCompletionTokens
+		} else if model.OutputTokenLimit > 0 {
+			result["max_completion_tokens"] = model.OutputTokenLimit
 		}
 		if len(model.SupportedParameters) > 0 {
 			result["supported_parameters"] = append([]string(nil), model.SupportedParameters...)
+		}
+		if len(model.SupportedEndpoints) > 0 {
+			result["supported_endpoints"] = model.SupportedEndpoints
 		}
 		return result
 
